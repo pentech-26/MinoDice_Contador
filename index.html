@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mino Dice">
+<meta name="theme-color" content="#2a1810">
+<title>Mino Dice · Contador</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --piedra:#f1e7d3; --piedra2:#e4d5b8; --tinta:#2a1810; --terracota:#b3532f; --terracota2:#8e3a20;
+  --oro:#c99a3e; --oro2:#f1d58a; --verde:#3f7a3a; --rojo:#b02a22; --gris:#8a7a66;
+  --sab:env(safe-area-inset-bottom,0px); --sat:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%;overscroll-behavior:none}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--tinta);background:var(--piedra);
+  background-image:radial-gradient(circle at 20% 10%,#f8f0de 0,transparent 50%),radial-gradient(circle at 90% 90%,#e8d8b8 0,transparent 55%);
+  -webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+button{font-family:inherit;cursor:pointer;border:none;color:inherit;background:none}
+input{font-family:inherit;-webkit-user-select:text;user-select:text}
+h1,h2,h3,.cinzel{font-family:'Cinzel',serif}
+.app{max-width:560px;margin:0 auto;min-height:100%;padding:calc(var(--sat) + 14px) 16px calc(var(--sab) + 24px)}
+
+/* greca */
+.greca{height:14px;margin:10px 0;background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 13H6V3H18V9H12V6' fill='none' stroke='%23c99a3e' stroke-width='2'/%3E%3Cpath d='M12 6H15' fill='none' stroke='%23c99a3e' stroke-width='2'/%3E%3Cpath d='M6 13H28' fill='none' stroke='%23c99a3e' stroke-width='2'/%3E%3C/svg%3E") repeat-x;opacity:.9}
+
+/* splash */
+#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 40%,#5a2c18 0,#2a1810 70%);color:var(--oro2);text-align:center;transition:opacity .5s}
+#splash svg.lab{width:min(78vw,360px);height:auto;opacity:.95}
+#splash h1{font-size:clamp(40px,12vw,64px);letter-spacing:.06em;font-weight:800;margin-top:18px;
+  background:linear-gradient(180deg,#fbe7a6,#c99a3e);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+#splash .sub{font-family:'Cinzel',serif;letter-spacing:.35em;font-size:14px;color:#e8c98a;margin-top:4px}
+#splash .tap{margin-top:46px;font-size:17px;font-weight:800;letter-spacing:.08em;color:#fff3d6;animation:lat 1.6s ease-in-out infinite}
+@keyframes lat{0%,100%{opacity:.35}50%{opacity:1}}
+#splash.fuera{opacity:0;pointer-events:none}
+
+/* cabeceras */
+.top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.top h2{flex:1;font-size:21px;text-align:center;color:var(--terracota2)}
+.ib{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff8ea;border:1.5px solid var(--piedra2);font-size:19px;flex:none}
+.ib:active{transform:scale(.94)}
+.ib.vacio{visibility:hidden}
+
+/* menú */
+.logo{display:flex;flex-direction:column;align-items:center;margin:8px 0 4px}
+.logo img{width:118px;height:118px;border-radius:26px;box-shadow:0 8px 22px rgba(90,36,18,.35)}
+.logo h1{font-size:34px;color:var(--terracota2);margin-top:12px;letter-spacing:.05em}
+.logo .sub{font-family:'Cinzel',serif;letter-spacing:.3em;font-size:12px;color:var(--gris)}
+.menu{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.btn{display:block;width:100%;padding:16px;border-radius:16px;font-weight:800;font-size:17px;text-align:center;
+  background:linear-gradient(180deg,#c9653e,var(--terracota2));color:#fff6e4;box-shadow:0 4px 0 #6b2a15,0 8px 16px rgba(90,36,18,.25)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #6b2a15}
+.btn.sec{background:#fff8ea;color:var(--terracota2);box-shadow:0 3px 0 var(--piedra2);border:1.5px solid var(--piedra2)}
+.btn.oro{background:linear-gradient(180deg,#e3bb5e,#b8862c);color:#2a1810;box-shadow:0 4px 0 #7d5a1a}
+.btn:disabled{opacity:.45}
+.btn small{display:block;font-weight:600;font-size:12px;opacity:.85;margin-top:2px}
+.pie{margin-top:30px;text-align:center;font-size:12px;color:var(--gris);line-height:1.7}
+.pie button{text-decoration:underline;color:var(--terracota2);font-weight:700;font-size:12px}
+
+/* tarjetas */
+.card{background:#fffaf0;border:1.5px solid var(--piedra2);border-radius:18px;padding:14px;margin-top:12px;box-shadow:0 2px 8px rgba(90,36,18,.06)}
+.lbl{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);margin-bottom:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{flex:1;min-width:52px;padding:12px 6px;border-radius:12px;background:#f3e9d6;font-weight:800;font-size:18px;border:2px solid transparent}
+.chip.on{background:var(--terracota);color:#fff;border-color:var(--terracota2)}
+.modo{display:flex;flex-direction:column;gap:8px}
+.modo button{text-align:left;padding:12px 14px;border-radius:12px;background:#f3e9d6;border:2px solid transparent}
+.modo button.on{border-color:var(--terracota);background:#fbe3d6}
+.modo b{display:block;font-size:16px}
+.modo span{font-size:13px;color:#6b5a48}
+.nombre{display:flex;align-items:center;gap:10px;margin-top:8px}
+.nombre .num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+.nombre input{flex:1;padding:12px;border-radius:12px;border:1.5px solid var(--piedra2);background:#fff;font-size:16px;font-weight:700;color:var(--tinta)}
+.info{font-size:14px;color:#6b5a48;margin-top:10px;text-align:center}
+
+/* ronda */
+.ronda{text-align:center;margin:4px 0 2px}
+.ronda .r{font-family:'Cinzel',serif;font-weight:800;font-size:26px;color:var(--terracota2)}
+.ronda .d{font-size:14px;color:#6b5a48;font-weight:700}
+.dados{display:flex;justify-content:center;gap:4px;margin-top:6px;flex-wrap:wrap}
+.dados i{width:16px;height:16px;border-radius:4px;background:#fffaf0;border:1.5px solid var(--terracota);display:block}
+.fase{display:flex;background:#eadcc1;border-radius:12px;padding:4px;margin-top:12px}
+.fase div{flex:1;text-align:center;padding:8px;border-radius:9px;font-weight:800;font-size:14px;color:#8a7a66}
+.fase div.on{background:#fffaf0;color:var(--terracota2);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.jug{display:flex;align-items:center;gap:10px}
+.jug .nm{flex:1;font-weight:800;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:40px;height:40px;border-radius:12px;background:#f3e9d6;font-size:22px;font-weight:800;color:var(--terracota2)}
+.step button:active{background:#e8d6b5}
+.step button:disabled{opacity:.3}
+.step .v{min-width:34px;text-align:center;font-size:24px;font-weight:800;font-family:'Cinzel',serif}
+.sub2{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--piedra2)}
+.sub2 .t{flex:1;font-size:14px;font-weight:700;color:#5a4836}
+.sub2 .t small{display:block;font-weight:600;font-size:12px;color:var(--gris)}
+.sub2.off{opacity:.35;pointer-events:none}
+.sub2 .step button{width:34px;height:34px;font-size:19px}
+.sub2 .step .v{font-size:19px;min-width:26px}
+.apu{font-size:13px;font-weight:800;color:#6b5a48;background:#f3e9d6;border-radius:8px;padding:3px 8px}
+.pts{min-width:62px;text-align:center;font-weight:800;font-size:16px;border-radius:10px;padding:5px 8px;color:#fff;background:var(--gris)}
+.pts.pos{background:var(--verde)}.pts.neg{background:var(--rojo)}
+.aviso{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:700;text-align:center}
+.aviso.ko{background:#fbe1d9;color:var(--rojo)}
+.aviso.ok{background:#e3efd9;color:var(--verde)}
+.acc{display:flex;gap:10px;margin-top:16px}
+.acc .btn{flex:1}
+
+/* clasificación */
+.clas{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.fila{display:flex;align-items:center;gap:10px;background:#fffaf0;border:1.5px solid var(--piedra2);border-radius:14px;padding:10px 12px}
+.fila .pos{width:30px;font-family:'Cinzel',serif;font-weight:800;font-size:20px;color:var(--oro);text-align:center}
+.fila .nm{flex:1;font-weight:800;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fila .tot{font-family:'Cinzel',serif;font-weight:800;font-size:22px}
+.fila .ult{font-size:12px;font-weight:800;margin-right:4px}
+.fila.lider{border-color:var(--oro);background:linear-gradient(90deg,#fff3d1,#fffaf0)}
+.tabla{overflow-x:auto;margin-top:14px;border-radius:14px;border:1.5px solid var(--piedra2);background:#fffaf0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 7px;text-align:center;white-space:nowrap;border-bottom:1px solid #eee2cb}
+th{background:#f3e9d6;font-family:'Cinzel',serif;font-size:13px}
+td.nm,th.nm{text-align:left;position:sticky;left:0;background:#fffaf0;font-weight:800;max-width:110px;overflow:hidden;text-overflow:ellipsis}
+th.nm{background:#f3e9d6}
+td.tot{font-weight:800;background:#fbf0da}
+td .ap{display:block;font-size:10px;color:var(--gris);font-weight:700}
+td.ok{color:var(--verde);font-weight:800} td.ko{color:var(--rojo);font-weight:800}
+
+/* final */
+.final{text-align:center;margin-top:8px}
+.corona{font-size:54px;line-height:1;animation:bote 1.2s ease-in-out infinite}
+@keyframes bote{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.final h2{font-size:26px;color:var(--terracota2);margin-top:6px}
+.final .gan{font-size:22px;font-weight:800;margin-top:4px}
+.confeti{position:fixed;top:-20px;width:10px;height:14px;z-index:40;pointer-events:none;animation:cae linear forwards}
+@keyframes cae{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* historial */
+.hist{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.hist .h{background:#fffaf0;border:1.5px solid var(--piedra2);border-radius:14px;padding:12px;text-align:left;width:100%}
+.hist .h .f{font-size:12px;color:var(--gris);font-weight:700}
+.hist .h .g{font-weight:800;font-size:16px;margin-top:2px}
+.hist .h .o{font-size:13px;color:#6b5a48;margin-top:2px}
+.vacio2{text-align:center;color:var(--gris);margin-top:40px;font-weight:700}
+
+/* modales */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(42,24,16,.6);display:flex;align-items:flex-end;justify-content:center}
+.modal .caja{background:var(--piedra);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(var(--sab) + 20px)}
+.modal h3{color:var(--terracota2);font-size:20px;text-align:center;margin-bottom:8px}
+.modal h4{font-size:15px;margin-top:14px;color:var(--terracota2)}
+.modal p,.modal li{font-size:14px;line-height:1.5;margin-top:4px}
+.modal ul{padding-left:18px}
+.idiomas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.idiomas button{padding:14px;border-radius:12px;background:#fffaf0;border:2px solid var(--piedra2);font-weight:800;font-size:16px}
+.idiomas button.on{border-color:var(--terracota);background:#fbe3d6}
+.confirm p{text-align:center;font-size:16px;font-weight:700;margin:6px 0 4px}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <svg class="lab" viewBox="0 0 200 200" fill="none" stroke="#c99a3e" stroke-width="4" stroke-linecap="square">
+    <circle cx="100" cy="100" r="94" stroke-width="3" opacity=".6"/>
+    <path d="M100 14 A86 86 0 1 1 30 50"/>
+    <path d="M100 28 A72 72 0 1 0 166 72"/>
+    <path d="M100 42 A58 58 0 1 1 52 70"/>
+    <path d="M100 56 A44 44 0 1 0 140 82"/>
+    <path d="M100 70 A30 30 0 1 1 76 84"/>
+    <path d="M30 50 L44 58 M166 72 L152 76 M52 70 L64 76 M140 82 L128 86" opacity=".8"/>
+    <g transform="translate(100 100)">
+      <path d="M-20 -6 C-34 -8 -38 -22 -33 -30 C-30 -20 -24 -15 -14 -14Z" fill="#f1d58a" stroke="none"/>
+      <path d="M20 -6 C34 -8 38 -22 33 -30 C30 -20 24 -15 14 -14Z" fill="#f1d58a" stroke="none"/>
+      <rect x="-18" y="-16" width="36" height="36" rx="7" fill="#fbf4e4" stroke="#5a2412" stroke-width="2.5"/>
+      <g fill="#3a1c10" stroke="none"><circle cx="-8" cy="-6" r="3.4"/><circle cx="8" cy="-6" r="3.4"/><circle cx="0" cy="2" r="3.4"/><circle cx="-8" cy="10" r="3.4"/><circle cx="8" cy="10" r="3.4"/></g>
+    </g>
+  </svg>
+  <h1>MINO DICE</h1>
+  <div class="sub" id="splashSub">CONTADOR</div>
+  <div class="tap" id="splashTap">Toca para empezar</div>
+</div>
+
+<div class="app" id="app"></div>
+<div id="capaModal"></div>
+
+<script>
+'use strict';
+const VERSION = 'v1.0';
+const COLORES = ['#b3532f','#2f6fa3','#3f7a3a','#c99a3e','#7a3f8f','#2a1810'];
+const K_PARTIDA = 'md_partida', K_HIST = 'md_historial', K_IDIOMA = 'md_idioma';
+
+/* ============ TEXTOS ============ */
+const T = {
+es:{
+  idioma:'Español', sub:'CONTADOR', tap:'Toca para empezar',
+  nueva:'Nueva partida', continuar:'Continuar partida', contRonda:(r,m)=>`Ronda ${r} de ${m}`,
+  historial:'Historial', comoPuntua:'Cómo se puntúa', jugadores:'Jugadores', jugador:n=>`Jugador ${n}`,
+  nombres:'Nombres', modo:'Modo de juego', normal:'Normal', simple:'Simplificado',
+  normalD:'Reglas completas: fallar resta puntos y hay bonus.', simpleD:'Fallar no resta y no hay bonus.',
+  rondasInfo:n=>`Se jugarán ${n} rondas`, empezar:'Empezar', ronda:'Ronda', rondaDe:(r,m)=>`Ronda ${r} de ${m}`,
+  dados:n=>n===1?'1 dado por jugador':`${n} dados por jugador`,
+  fApuestas:'Apuestas', fResultados:'Resultados', apuesta:'Apuesta', bazas:'Bazas ganadas',
+  grifos:'Grifos vencidos', grifosD:'Por tu Minotauro · +30 c/u', sirena:'Sirena vence al Minotauro', sirenaD:'+50 c/u',
+  bonusSolo:'El bonus solo cuenta si aciertas la apuesta.',
+  confirmarAp:'Confirmar apuestas', guardar:'Guardar ronda', volverAp:'Apuestas',
+  sumaKo:(s,n)=>`Se han anotado ${s} bazas, pero en esta ronda hay ${n}.`, sumaOk:n=>`${n} bazas anotadas ✓`,
+  apuestasSuma:(s,n)=>`Apuestas totales: ${s} · Bazas en juego: ${n}`,
+  clasif:'Clasificación', siguiente:'Siguiente ronda', deshacer:'Corregir última ronda', verFinal:'Ver resultado final',
+  total:'Total', gana:'¡Victoria!', empate:'¡Empate!', comparten:'Comparten la victoria',
+  revancha:'Revancha', menu:'Menú', puntos:'pts', sinHist:'Todavía no hay partidas guardadas.',
+  borrar:'Borrar', borrarQ:'¿Borrar esta partida del historial?', si:'Sí', no:'No', cerrar:'Cerrar',
+  salirQ:'¿Salir al menú? La partida queda guardada y podrás continuarla.', abandonar:'Abandonar partida',
+  abandonarQ:'¿Abandonar la partida en curso? Se perderá.', nuevaQ:'Hay una partida en curso. ¿Empezar una nueva? La actual se perderá.',
+  avisoLegal:'Aviso legal', pieCorto:'Contador no oficial y gratuito · © 2026 PenTech',
+  idiomaT:'Idioma', modoN:'Modo normal', modoS:'Modo simplificado', rondasN:n=>`${n} rondas`,
+  reglas:`<h4>Apuesta de 1 baza o más</h4><ul><li>Si aciertas: <b>+20 por baza ganada</b>.</li><li>Si fallas: <b>−10 por cada baza de diferencia</b>, por arriba o por abajo.</li></ul>
+<h4>Apuesta de 0 bazas</h4><ul><li>Si aciertas: <b>+10 × número de ronda</b>.</li><li>Si fallas: <b>−10 × número de ronda</b>.</li></ul>
+<h4>Bonus (solo si aciertas)</h4><ul><li>Tu Minotauro gana una baza con Grifos: <b>+30 por Grifo</b>.</li><li>Tu Sirena vence al Minotauro: <b>+50</b>.</li><li>No hay bonus si el dado especial rival muestra bandera blanca.</li></ul>
+<h4>Duración</h4><ul><li>3-4 jugadores: 8 rondas · 5 jugadores: 7 · 6 jugadores: 6.</li><li>En la ronda N cada jugador recibe N dados.</li></ul>
+<h4>Modo simplificado</h4><ul><li>Fallar la apuesta no resta puntos.</li><li>No hay bonus.</li></ul>`,
+  legal:[
+   ['Sobre el juego','Mino Dice es un juego de mesa editado por IELLO y distribuido en España por Devir. El nombre, las marcas, los componentes y las ilustraciones del juego pertenecen a sus respectivos propietarios.'],
+   ['Herramienta no oficial','Este contador es una herramienta independiente, sin afiliación con los autores ni con las editoriales. Sirve para apuntar la puntuación y no sustituye al reglamento.'],
+   ['Uso gratuito','La app es gratuita, sin anuncios ni compras. El diseño, los iconos y el código son de PenTech; no está permitido copiarlos, venderlos ni distribuirlos.'],
+   ['Privacidad','Sin registro, datos personales, cookies, publicidad ni analítica. Todo se guarda solo en tu dispositivo. Internet solo se usa para descargar la app y las tipografías de Google Fonts.'],
+   ['Créditos','© 2026 PenTech. Tipografías Cinzel y Nunito con licencia SIL Open Font License 1.1.'],
+   ['Contacto','Instagram: @pentech_26']
+  ]
+},
+ca:{
+  idioma:'Català', sub:'COMPTADOR', tap:'Toca per començar',
+  nueva:'Partida nova', continuar:'Continuar la partida', contRonda:(r,m)=>`Ronda ${r} de ${m}`,
+  historial:'Historial', comoPuntua:'Com es puntua', jugadores:'Jugadors', jugador:n=>`Jugador ${n}`,
+  nombres:'Noms', modo:'Mode de joc', normal:'Normal', simple:'Simplificat',
+  normalD:'Regles completes: fallar resta punts i hi ha bonus.', simpleD:'Fallar no resta i no hi ha bonus.',
+  rondasInfo:n=>`Es jugaran ${n} rondes`, empezar:'Començar', ronda:'Ronda', rondaDe:(r,m)=>`Ronda ${r} de ${m}`,
+  dados:n=>n===1?'1 dau per jugador':`${n} daus per jugador`,
+  fApuestas:'Apostes', fResultados:'Resultats', apuesta:'Aposta', bazas:'Bases guanyades',
+  grifos:'Grius vençuts', grifosD:'Pel teu Minotaure · +30 c/u', sirena:'La Sirena venç el Minotaure', sirenaD:'+50 c/u',
+  bonusSolo:'El bonus només compta si encertes l’aposta.',
+  confirmarAp:'Confirmar apostes', guardar:'Desar la ronda', volverAp:'Apostes',
+  sumaKo:(s,n)=>`S’han anotat ${s} bases, però en aquesta ronda n’hi ha ${n}.`, sumaOk:n=>`${n} bases anotades ✓`,
+  apuestasSuma:(s,n)=>`Apostes totals: ${s} · Bases en joc: ${n}`,
+  clasif:'Classificació', siguiente:'Ronda següent', deshacer:'Corregir l’última ronda', verFinal:'Veure el resultat final',
+  total:'Total', gana:'Victòria!', empate:'Empat!', comparten:'Comparteixen la victòria',
+  revancha:'Revenja', menu:'Menú', puntos:'pts', sinHist:'Encara no hi ha partides desades.',
+  borrar:'Esborrar', borrarQ:'Vols esborrar aquesta partida de l’historial?', si:'Sí', no:'No', cerrar:'Tancar',
+  salirQ:'Sortir al menú? La partida queda desada i la podràs continuar.', abandonar:'Abandonar la partida',
+  abandonarQ:'Vols abandonar la partida en curs? Es perdrà.', nuevaQ:'Hi ha una partida en curs. En vols començar una de nova? L’actual es perdrà.',
+  avisoLegal:'Avís legal', pieCorto:'Comptador no oficial i gratuït · © 2026 PenTech',
+  idiomaT:'Idioma', modoN:'Mode normal', modoS:'Mode simplificat', rondasN:n=>`${n} rondes`,
+  reglas:`<h4>Aposta d’1 base o més</h4><ul><li>Si encertes: <b>+20 per base guanyada</b>.</li><li>Si falles: <b>−10 per cada base de diferència</b>, per dalt o per baix.</li></ul>
+<h4>Aposta de 0 bases</h4><ul><li>Si encertes: <b>+10 × número de ronda</b>.</li><li>Si falles: <b>−10 × número de ronda</b>.</li></ul>
+<h4>Bonus (només si encertes)</h4><ul><li>El teu Minotaure guanya una base amb Grius: <b>+30 per Griu</b>.</li><li>La teva Sirena venç el Minotaure: <b>+50</b>.</li><li>No hi ha bonus si el dau especial rival mostra bandera blanca.</li></ul>
+<h4>Durada</h4><ul><li>3-4 jugadors: 8 rondes · 5 jugadors: 7 · 6 jugadors: 6.</li><li>A la ronda N cada jugador rep N daus.</li></ul>
+<h4>Mode simplificat</h4><ul><li>Fallar l’aposta no resta punts.</li><li>No hi ha bonus.</li></ul>`,
+  legal:[
+   ['Sobre el joc','Mino Dice és un joc de taula editat per IELLO i distribuït a Espanya per Devir. El nom, les marques, els components i les il·lustracions del joc pertanyen als seus propietaris.'],
+   ['Eina no oficial','Aquest comptador és una eina independent, sense afiliació amb els autors ni amb les editorials. Serveix per apuntar la puntuació i no substitueix el reglament.'],
+   ['Ús gratuït','L’app és gratuïta, sense anuncis ni compres. El disseny, les icones i el codi són de PenTech; no es permet copiar-los, vendre’ls ni distribuir-los.'],
+   ['Privadesa','Sense registre, dades personals, galetes, publicitat ni analítica. Tot es desa només al teu dispositiu. Internet només s’usa per descarregar l’app i les tipografies de Google Fonts.'],
+   ['Crèdits','© 2026 PenTech. Tipografies Cinzel i Nunito amb llicència SIL Open Font License 1.1.'],
+   ['Contacte','Instagram: @pentech_26']
+  ]
+},
+en:{
+  idioma:'English', sub:'SCORE COUNTER', tap:'Tap to start',
+  nueva:'New game', continuar:'Continue game', contRonda:(r,m)=>`Round ${r} of ${m}`,
+  historial:'History', comoPuntua:'How scoring works', jugadores:'Players', jugador:n=>`Player ${n}`,
+  nombres:'Names', modo:'Game mode', normal:'Standard', simple:'Simplified',
+  normalD:'Full rules: missing your bid loses points and there are bonuses.', simpleD:'Missing loses nothing and there are no bonuses.',
+  rondasInfo:n=>`${n} rounds will be played`, empezar:'Start', ronda:'Round', rondaDe:(r,m)=>`Round ${r} of ${m}`,
+  dados:n=>n===1?'1 die per player':`${n} dice per player`,
+  fApuestas:'Bids', fResultados:'Results', apuesta:'Bid', bazas:'Tricks won',
+  grifos:'Griffins defeated', grifosD:'By your Minotaur · +30 each', sirena:'Siren beats the Minotaur', sirenaD:'+50 each',
+  bonusSolo:'Bonuses only count if your bid is exact.',
+  confirmarAp:'Confirm bids', guardar:'Save round', volverAp:'Bids',
+  sumaKo:(s,n)=>`${s} tricks entered, but this round has ${n}.`, sumaOk:n=>`${n} tricks entered ✓`,
+  apuestasSuma:(s,n)=>`Total bids: ${s} · Tricks in play: ${n}`,
+  clasif:'Standings', siguiente:'Next round', deshacer:'Fix last round', verFinal:'See final result',
+  total:'Total', gana:'Victory!', empate:'It’s a tie!', comparten:'Shared victory',
+  revancha:'Rematch', menu:'Menu', puntos:'pts', sinHist:'No saved games yet.',
+  borrar:'Delete', borrarQ:'Delete this game from history?', si:'Yes', no:'No', cerrar:'Close',
+  salirQ:'Back to the menu? The game is saved and you can continue it.', abandonar:'Abandon game',
+  abandonarQ:'Abandon the current game? It will be lost.', nuevaQ:'There is a game in progress. Start a new one? The current one will be lost.',
+  avisoLegal:'Legal notice', pieCorto:'Unofficial free counter · © 2026 PenTech',
+  idiomaT:'Language', modoN:'Standard mode', modoS:'Simplified mode', rondasN:n=>`${n} rounds`,
+  reglas:`<h4>Bid of 1 trick or more</h4><ul><li>Exact: <b>+20 per trick won</b>.</li><li>Missed: <b>−10 per trick of difference</b>, over or under.</li></ul>
+<h4>Bid of 0 tricks</h4><ul><li>Exact: <b>+10 × round number</b>.</li><li>Missed: <b>−10 × round number</b>.</li></ul>
+<h4>Bonuses (only if exact)</h4><ul><li>Your Minotaur wins a trick with Griffins: <b>+30 per Griffin</b>.</li><li>Your Siren beats the Minotaur: <b>+50</b>.</li><li>No bonus if the rival special die shows a white flag.</li></ul>
+<h4>Length</h4><ul><li>3-4 players: 8 rounds · 5 players: 7 · 6 players: 6.</li><li>In round N each player gets N dice.</li></ul>
+<h4>Simplified mode</h4><ul><li>Missing your bid costs no points.</li><li>No bonuses.</li></ul>`,
+  legal:[
+   ['About the game','Mino Dice is a board game published by IELLO and distributed in Spain by Devir. The game’s name, trademarks, components and artwork belong to their respective owners.'],
+   ['Unofficial tool','This counter is an independent tool, not affiliated with the designers or publishers. It is meant for keeping score and does not replace the rulebook.'],
+   ['Free to use','The app is free, with no ads or purchases. Design, icons and code belong to PenTech; copying, selling or distributing them is not allowed.'],
+   ['Privacy','No sign-up, personal data, cookies, advertising or analytics. Everything is stored only on your device. Internet is only used to download the app and Google Fonts.'],
+   ['Credits','© 2026 PenTech. Cinzel and Nunito fonts under the SIL Open Font License 1.1.'],
+   ['Contact','Instagram: @pentech_26']
+  ]
+},
+fr:{
+  idioma:'Français', sub:'COMPTEUR', tap:'Touchez pour commencer',
+  nueva:'Nouvelle partie', continuar:'Reprendre la partie', contRonda:(r,m)=>`Manche ${r} sur ${m}`,
+  historial:'Historique', comoPuntua:'Décompte des points', jugadores:'Joueurs', jugador:n=>`Joueur ${n}`,
+  nombres:'Noms', modo:'Mode de jeu', normal:'Normal', simple:'Simplifié',
+  normalD:'Règles complètes : un pari raté fait perdre des points et il y a des bonus.', simpleD:'Un pari raté ne coûte rien et il n’y a pas de bonus.',
+  rondasInfo:n=>`${n} manches seront jouées`, empezar:'Commencer', ronda:'Manche', rondaDe:(r,m)=>`Manche ${r} sur ${m}`,
+  dados:n=>n===1?'1 dé par joueur':`${n} dés par joueur`,
+  fApuestas:'Paris', fResultados:'Résultats', apuesta:'Pari', bazas:'Plis remportés',
+  grifos:'Griffons vaincus', grifosD:'Par ton Minotaure · +30 chacun', sirena:'La Sirène bat le Minotaure', sirenaD:'+50 chacun',
+  bonusSolo:'Les bonus ne comptent que si le pari est exact.',
+  confirmarAp:'Valider les paris', guardar:'Enregistrer la manche', volverAp:'Paris',
+  sumaKo:(s,n)=>`${s} plis notés, mais cette manche en compte ${n}.`, sumaOk:n=>`${n} plis notés ✓`,
+  apuestasSuma:(s,n)=>`Total des paris : ${s} · Plis en jeu : ${n}`,
+  clasif:'Classement', siguiente:'Manche suivante', deshacer:'Corriger la dernière manche', verFinal:'Voir le résultat final',
+  total:'Total', gana:'Victoire !', empate:'Égalité !', comparten:'Victoire partagée',
+  revancha:'Revanche', menu:'Menu', puntos:'pts', sinHist:'Aucune partie enregistrée pour l’instant.',
+  borrar:'Supprimer', borrarQ:'Supprimer cette partie de l’historique ?', si:'Oui', no:'Non', cerrar:'Fermer',
+  salirQ:'Retour au menu ? La partie est enregistrée et tu pourras la reprendre.', abandonar:'Abandonner la partie',
+  abandonarQ:'Abandonner la partie en cours ? Elle sera perdue.', nuevaQ:'Une partie est en cours. En commencer une nouvelle ? L’actuelle sera perdue.',
+  avisoLegal:'Mentions légales', pieCorto:'Compteur non officiel et gratuit · © 2026 PenTech',
+  idiomaT:'Langue', modoN:'Mode normal', modoS:'Mode simplifié', rondasN:n=>`${n} manches`,
+  reglas:`<h4>Pari de 1 pli ou plus</h4><ul><li>Exact : <b>+20 par pli remporté</b>.</li><li>Raté : <b>−10 par pli d’écart</b>, en plus ou en moins.</li></ul>
+<h4>Pari de 0 pli</h4><ul><li>Exact : <b>+10 × numéro de manche</b>.</li><li>Raté : <b>−10 × numéro de manche</b>.</li></ul>
+<h4>Bonus (seulement si exact)</h4><ul><li>Ton Minotaure remporte un pli avec des Griffons : <b>+30 par Griffon</b>.</li><li>Ta Sirène bat le Minotaure : <b>+50</b>.</li><li>Pas de bonus si le dé spécial adverse montre un drapeau blanc.</li></ul>
+<h4>Durée</h4><ul><li>3-4 joueurs : 8 manches · 5 joueurs : 7 · 6 joueurs : 6.</li><li>À la manche N, chaque joueur reçoit N dés.</li></ul>
+<h4>Mode simplifié</h4><ul><li>Un pari raté ne fait perdre aucun point.</li><li>Pas de bonus.</li></ul>`,
+  legal:[
+   ['À propos du jeu','Mino Dice est un jeu de société édité par IELLO et distribué en Espagne par Devir. Le nom, les marques, le matériel et les illustrations du jeu appartiennent à leurs propriétaires.'],
+   ['Outil non officiel','Ce compteur est un outil indépendant, sans lien avec les auteurs ni les éditeurs. Il sert à noter les points et ne remplace pas la règle du jeu.'],
+   ['Utilisation gratuite','L’app est gratuite, sans publicité ni achats. Le design, les icônes et le code appartiennent à PenTech ; il est interdit de les copier, vendre ou distribuer.'],
+   ['Confidentialité','Ni inscription, ni données personnelles, ni cookies, ni publicité, ni statistiques. Tout est enregistré uniquement sur ton appareil. Internet sert seulement à télécharger l’app et les polices Google Fonts.'],
+   ['Crédits','© 2026 PenTech. Polices Cinzel et Nunito sous licence SIL Open Font License 1.1.'],
+   ['Contact','Instagram : @pentech_26']
+  ]
+},
+de:{
+  idioma:'Deutsch', sub:'PUNKTEZÄHLER', tap:'Zum Starten tippen',
+  nueva:'Neues Spiel', continuar:'Spiel fortsetzen', contRonda:(r,m)=>`Runde ${r} von ${m}`,
+  historial:'Verlauf', comoPuntua:'Wertung', jugadores:'Spieler', jugador:n=>`Spieler ${n}`,
+  nombres:'Namen', modo:'Spielmodus', normal:'Normal', simple:'Vereinfacht',
+  normalD:'Volle Regeln: Fehlschläge kosten Punkte und es gibt Boni.', simpleD:'Fehlschläge kosten nichts und es gibt keine Boni.',
+  rondasInfo:n=>`Es werden ${n} Runden gespielt`, empezar:'Starten', ronda:'Runde', rondaDe:(r,m)=>`Runde ${r} von ${m}`,
+  dados:n=>n===1?'1 Würfel pro Spieler':`${n} Würfel pro Spieler`,
+  fApuestas:'Ansagen', fResultados:'Ergebnisse', apuesta:'Ansage', bazas:'Gewonnene Stiche',
+  grifos:'Besiegte Greifen', grifosD:'Durch deinen Minotaurus · je +30', sirena:'Sirene besiegt Minotaurus', sirenaD:'je +50',
+  bonusSolo:'Boni zählen nur bei exakter Ansage.',
+  confirmarAp:'Ansagen bestätigen', guardar:'Runde speichern', volverAp:'Ansagen',
+  sumaKo:(s,n)=>`${s} Stiche eingetragen, aber diese Runde hat ${n}.`, sumaOk:n=>`${n} Stiche eingetragen ✓`,
+  apuestasSuma:(s,n)=>`Ansagen gesamt: ${s} · Stiche im Spiel: ${n}`,
+  clasif:'Wertungstabelle', siguiente:'Nächste Runde', deshacer:'Letzte Runde korrigieren', verFinal:'Endergebnis ansehen',
+  total:'Gesamt', gana:'Sieg!', empate:'Gleichstand!', comparten:'Geteilter Sieg',
+  revancha:'Revanche', menu:'Menü', puntos:'Pkt.', sinHist:'Noch keine gespeicherten Spiele.',
+  borrar:'Löschen', borrarQ:'Dieses Spiel aus dem Verlauf löschen?', si:'Ja', no:'Nein', cerrar:'Schließen',
+  salirQ:'Zurück zum Menü? Das Spiel ist gespeichert und kann fortgesetzt werden.', abandonar:'Spiel abbrechen',
+  abandonarQ:'Laufendes Spiel abbrechen? Es geht verloren.', nuevaQ:'Ein Spiel läuft noch. Ein neues beginnen? Das aktuelle geht verloren.',
+  avisoLegal:'Rechtliche Hinweise', pieCorto:'Inoffizieller, kostenloser Zähler · © 2026 PenTech',
+  idiomaT:'Sprache', modoN:'Normaler Modus', modoS:'Vereinfachter Modus', rondasN:n=>`${n} Runden`,
+  reglas:`<h4>Ansage von 1 Stich oder mehr</h4><ul><li>Exakt: <b>+20 pro gewonnenem Stich</b>.</li><li>Verfehlt: <b>−10 pro Stich Abweichung</b>, nach oben oder unten.</li></ul>
+<h4>Ansage von 0 Stichen</h4><ul><li>Exakt: <b>+10 × Rundennummer</b>.</li><li>Verfehlt: <b>−10 × Rundennummer</b>.</li></ul>
+<h4>Boni (nur bei exakter Ansage)</h4><ul><li>Dein Minotaurus gewinnt einen Stich mit Greifen: <b>+30 pro Greif</b>.</li><li>Deine Sirene besiegt den Minotaurus: <b>+50</b>.</li><li>Kein Bonus, wenn der gegnerische Spezialwürfel eine weiße Flagge zeigt.</li></ul>
+<h4>Dauer</h4><ul><li>3-4 Spieler: 8 Runden · 5 Spieler: 7 · 6 Spieler: 6.</li><li>In Runde N erhält jeder Spieler N Würfel.</li></ul>
+<h4>Vereinfachter Modus</h4><ul><li>Eine verfehlte Ansage kostet keine Punkte.</li><li>Keine Boni.</li></ul>`,
+  legal:[
+   ['Über das Spiel','Mino Dice ist ein Brettspiel von IELLO, in Spanien vertrieben von Devir. Name, Marken, Spielmaterial und Illustrationen gehören ihren jeweiligen Eigentümern.'],
+   ['Inoffizielles Werkzeug','Dieser Zähler ist ein unabhängiges Werkzeug ohne Verbindung zu Autoren oder Verlagen. Er dient zum Notieren der Punkte und ersetzt nicht die Spielregel.'],
+   ['Kostenlose Nutzung','Die App ist kostenlos, ohne Werbung oder Käufe. Design, Icons und Code gehören PenTech; Kopieren, Verkaufen oder Verbreiten ist nicht erlaubt.'],
+   ['Datenschutz','Keine Registrierung, keine persönlichen Daten, keine Cookies, keine Werbung, keine Analyse. Alles wird nur auf deinem Gerät gespeichert. Das Internet wird nur zum Laden der App und der Google Fonts genutzt.'],
+   ['Credits','© 2026 PenTech. Schriften Cinzel und Nunito unter der SIL Open Font License 1.1.'],
+   ['Kontakt','Instagram: @pentech_26']
+  ]
+},
+it:{
+  idioma:'Italiano', sub:'SEGNAPUNTI', tap:'Tocca per iniziare',
+  nueva:'Nuova partita', continuar:'Continua la partita', contRonda:(r,m)=>`Round ${r} di ${m}`,
+  historial:'Cronologia', comoPuntua:'Come si conta', jugadores:'Giocatori', jugador:n=>`Giocatore ${n}`,
+  nombres:'Nomi', modo:'Modalità', normal:'Normale', simple:'Semplificata',
+  normalD:'Regole complete: sbagliare toglie punti e ci sono i bonus.', simpleD:'Sbagliare non toglie punti e non ci sono bonus.',
+  rondasInfo:n=>`Si giocheranno ${n} round`, empezar:'Inizia', ronda:'Round', rondaDe:(r,m)=>`Round ${r} di ${m}`,
+  dados:n=>n===1?'1 dado per giocatore':`${n} dadi per giocatore`,
+  fApuestas:'Scommesse', fResultados:'Risultati', apuesta:'Scommessa', bazas:'Prese vinte',
+  grifos:'Grifoni sconfitti', grifosD:'Dal tuo Minotauro · +30 ciascuno', sirena:'La Sirena batte il Minotauro', sirenaD:'+50 ciascuna',
+  bonusSolo:'I bonus contano solo se la scommessa è esatta.',
+  confirmarAp:'Conferma scommesse', guardar:'Salva round', volverAp:'Scommesse',
+  sumaKo:(s,n)=>`Segnate ${s} prese, ma in questo round sono ${n}.`, sumaOk:n=>`${n} prese segnate ✓`,
+  apuestasSuma:(s,n)=>`Scommesse totali: ${s} · Prese in gioco: ${n}`,
+  clasif:'Classifica', siguiente:'Round successivo', deshacer:'Correggi ultimo round', verFinal:'Vedi risultato finale',
+  total:'Totale', gana:'Vittoria!', empate:'Pareggio!', comparten:'Vittoria condivisa',
+  revancha:'Rivincita', menu:'Menu', puntos:'pti', sinHist:'Ancora nessuna partita salvata.',
+  borrar:'Elimina', borrarQ:'Eliminare questa partita dalla cronologia?', si:'Sì', no:'No', cerrar:'Chiudi',
+  salirQ:'Tornare al menu? La partita resta salvata e potrai continuarla.', abandonar:'Abbandona partita',
+  abandonarQ:'Abbandonare la partita in corso? Andrà persa.', nuevaQ:'C’è una partita in corso. Iniziarne una nuova? Quella attuale andrà persa.',
+  avisoLegal:'Note legali', pieCorto:'Segnapunti non ufficiale e gratuito · © 2026 PenTech',
+  idiomaT:'Lingua', modoN:'Modalità normale', modoS:'Modalità semplificata', rondasN:n=>`${n} round`,
+  reglas:`<h4>Scommessa di 1 presa o più</h4><ul><li>Esatta: <b>+20 per presa vinta</b>.</li><li>Sbagliata: <b>−10 per ogni presa di differenza</b>, in più o in meno.</li></ul>
+<h4>Scommessa di 0 prese</h4><ul><li>Esatta: <b>+10 × numero del round</b>.</li><li>Sbagliata: <b>−10 × numero del round</b>.</li></ul>
+<h4>Bonus (solo se esatta)</h4><ul><li>Il tuo Minotauro vince una presa con Grifoni: <b>+30 per Grifone</b>.</li><li>La tua Sirena batte il Minotauro: <b>+50</b>.</li><li>Nessun bonus se il dado speciale avversario mostra la bandiera bianca.</li></ul>
+<h4>Durata</h4><ul><li>3-4 giocatori: 8 round · 5 giocatori: 7 · 6 giocatori: 6.</li><li>Nel round N ogni giocatore riceve N dadi.</li></ul>
+<h4>Modalità semplificata</h4><ul><li>Sbagliare la scommessa non toglie punti.</li><li>Nessun bonus.</li></ul>`,
+  legal:[
+   ['Il gioco','Mino Dice è un gioco da tavolo pubblicato da IELLO e distribuito in Spagna da Devir. Nome, marchi, componenti e illustrazioni del gioco appartengono ai rispettivi proprietari.'],
+   ['Strumento non ufficiale','Questo segnapunti è uno strumento indipendente, senza affiliazione con autori o editori. Serve a segnare i punti e non sostituisce il regolamento.'],
+   ['Uso gratuito','L’app è gratuita, senza pubblicità né acquisti. Design, icone e codice sono di PenTech; non è consentito copiarli, venderli o distribuirli.'],
+   ['Privacy','Nessuna registrazione, dati personali, cookie, pubblicità o analisi. Tutto è salvato solo sul tuo dispositivo. Internet serve solo a scaricare l’app e i font di Google Fonts.'],
+   ['Crediti','© 2026 PenTech. Font Cinzel e Nunito con licenza SIL Open Font License 1.1.'],
+   ['Contatti','Instagram: @pentech_26']
+  ]
+}
+};
+const IDIOMAS = ['es','ca','en','fr','de','it'];
+
+/* ============ ESTADO ============ */
+const ls = {
+  get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+function idiomaInicial(){
+  const g = ls.get(K_IDIOMA,null); if (g && T[g]) return g;
+  const n = (navigator.language||'en').slice(0,2).toLowerCase();
+  return T[n] ? n : 'en';
+}
+let L = idiomaInicial();
+let t = T[L];
+let pantalla = 'menu';
+let partida = ls.get(K_PARTIDA,null);
+let setup = { n:4, nombres:['','','','','',''], simple:false };
+let verHist = null;
+
+/* ============ PUNTUACIÓN ============ */
+function rondasPara(n){ return n<=4 ? 8 : (n===5 ? 7 : 6); }
+function puntua(ap, gan, ronda, gri, sir, simple){
+  if (ap===0){
+    if (gan===0) return 10*ronda;
+    return simple ? 0 : -10*ronda;
+  }
+  if (gan===ap){
+    let p = 20*gan;
+    if (!simple) p += 30*gri + 50*sir;
+    return p;
+  }
+  return simple ? 0 : -10*Math.abs(gan-ap);
+}
+function ptsRonda(p, idx, i){
+  const r = p.rondas[idx];
+  return puntua(r.ap[i], r.gan[i], idx+1, r.gri[i], r.sir[i], p.simple);
+}
+function totales(p){
+  return p.nombres.map((_,i)=>p.rondas.reduce((s,_,k)=>s+ptsRonda(p,k,i),0));
+}
+function clasificacion(p){
+  const tot = totales(p);
+  const orden = tot.map((v,i)=>({i,v})).sort((a,b)=>b.v-a.v);
+  let pos=0, prev=null;
+  orden.forEach((o,k)=>{ if(o.v!==prev){ pos=k+1; prev=o.v; } o.pos=pos; });
+  return orden;
+}
+function nombre(p,i){ return (p.nombres[i]||'').trim() || t.jugador(i+1); }
+
+/* ============ SONIDO (provisional, sintetizado) ============ */
+let ac = null;
+function audio(){ if(!ac){ try{ ac = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(ac && ac.state==='suspended') ac.resume(); return ac; }
+function nota(f, ini, dur, tipo='triangle', vol=.18){
+  const a = audio(); if(!a) return;
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = tipo; o.frequency.value = f;
+  g.gain.setValueAtTime(0, a.currentTime+ini);
+  g.gain.linearRampToValueAtTime(vol, a.currentTime+ini+.02);
+  g.gain.exponentialRampToValueAtTime(.0008, a.currentTime+ini+dur);
+  o.connect(g); g.connect(a.destination);
+  o.start(a.currentTime+ini); o.stop(a.currentTime+ini+dur+.05);
+}
+// Modo frigio en Re: aire mediterráneo/antiguo
+function melodiaIntro(){
+  const s = [[293.7,0,.35],[311.1,.3,.3],[370,.6,.3],[392,.9,.35],[440,1.25,.6],[392,1.85,.3],[370,2.15,.3],[311.1,2.45,.3],[293.7,2.75,.9]];
+  s.forEach(([f,i,d])=>nota(f,i,d,'triangle',.16));
+  [[146.8,0,1.4],[146.8,1.4,1.4],[110,2.75,1]].forEach(([f,i,d])=>nota(f,i,d,'sine',.12));
+}
+function clic(){ nota(660,0,.06,'sine',.06); }
+function fanfarria(){
+  [[293.7,0,.2],[370,.18,.2],[440,.36,.2],[587.3,.54,.7]].forEach(([f,i,d])=>nota(f,i,d,'triangle',.2));
+  [[146.8,.54,.9],[220,.54,.9]].forEach(([f,i,d])=>nota(f,i,d,'sine',.1));
+}
+
+/* ============ RENDER ============ */
+const $app = document.getElementById('app');
+const $modal = document.getElementById('capaModal');
+const esc = s => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const signo = v => v>0 ? '+'+v : String(v);
+
+function guardar(){ if(partida) ls.set(K_PARTIDA,partida); else ls.del(K_PARTIDA); }
+
+function render(){
+  document.documentElement.lang = L;
+  ({menu:rMenu, setup:rSetup, juego:rJuego, historial:rHistorial, detalle:rDetalle})[pantalla]();
+  window.scrollTo(0,0);
+}
+
+function rMenu(){
+  const enCurso = partida && partida.fase!=='fin';
+  $app.innerHTML = `
+  <div class="top"><button class="ib" data-a="idioma" aria-label="${t.idiomaT}">🌐</button><h2></h2><button class="ib" data-a="reglas" aria-label="${t.comoPuntua}">?</button></div>
+  <div class="logo"><img src="icon-512.png" alt=""><h1>MINO DICE</h1><div class="sub">${t.sub}</div></div>
+  <div class="greca"></div>
+  <div class="menu">
+    ${enCurso ? `<button class="btn oro" data-a="continuar">${t.continuar}<small>${t.contRonda(Math.min(partida.rondas.length+1,partida.total),partida.total)} · ${partida.nombres.length} ${t.jugadores.toLowerCase()}</small></button>`:''}
+    <button class="btn" data-a="nueva">${t.nueva}</button>
+    <button class="btn sec" data-a="historial">${t.historial}</button>
+    <button class="btn sec" data-a="reglas">${t.comoPuntua}</button>
+  </div>
+  <div class="pie">${t.pieCorto}<br><button data-a="legal">${t.avisoLegal}</button> · ${VERSION}</div>`;
+}
+
+function rSetup(){
+  const n = setup.n, R = rondasPara(n);
+  let nom = '';
+  for(let i=0;i<n;i++) nom += `<div class="nombre"><span class="num" style="background:${COLORES[i]}">${i+1}</span><input maxlength="16" data-nom="${i}" placeholder="${esc(t.jugador(i+1))}" value="${esc(setup.nombres[i])}"></div>`;
+  $app.innerHTML = `
+  <div class="top"><button class="ib" data-a="menu">‹</button><h2>${t.nueva}</h2><button class="ib vacio"></button></div>
+  <div class="card"><div class="lbl">${t.jugadores}</div>
+    <div class="chips">${[3,4,5,6].map(k=>`<button class="chip ${k===n?'on':''}" data-a="nj" data-v="${k}">${k}</button>`).join('')}</div>
+    <div class="info">${t.rondasInfo(R)}</div></div>
+  <div class="card"><div class="lbl">${t.nombres}</div>${nom}</div>
+  <div class="card"><div class="lbl">${t.modo}</div><div class="modo">
+    <button class="${!setup.simple?'on':''}" data-a="modo" data-v="0"><b>${t.normal}</b><span>${t.normalD}</span></button>
+    <button class="${setup.simple?'on':''}" data-a="modo" data-v="1"><b>${t.simple}</b><span>${t.simpleD}</span></button>
+  </div></div>
+  <div class="acc"><button class="btn" data-a="empezar">${t.empezar}</button></div>`;
+}
+
+function stepper(campo, i, v, min, max){
+  return `<div class="step"><button data-a="st" data-c="${campo}" data-i="${i}" data-d="-1" ${v<=min?'disabled':''}>−</button><span class="v">${v}</span><button data-a="st" data-c="${campo}" data-i="${i}" data-d="1" ${v>=max?'disabled':''}>+</button></div>`;
+}
+
+function cabRonda(r){
+  return `<div class="ronda"><div class="r">${t.rondaDe(r,partida.total)}</div><div class="d">${t.dados(r)}</div>
+  <div class="dados">${'<i></i>'.repeat(r)}</div></div>`;
+}
+
+function rJuego(){
+  const p = partida;
+  if (p.fase==='apuestas' || p.fase==='resultados'){
+    const r = p.rondas.length+1, c = p.cur, n = p.nombres.length;
+    const sumAp = c.ap.reduce((a,b)=>a+b,0);
+    let html = `<div class="top"><button class="ib" data-a="salir">‹</button><h2></h2><button class="ib" data-a="tabla">☰</button></div>${cabRonda(r)}
+    <div class="fase"><div class="${p.fase==='apuestas'?'on':''}">1 · ${t.fApuestas}</div><div class="${p.fase==='resultados'?'on':''}">2 · ${t.fResultados}</div></div>`;
+    if (p.fase==='apuestas'){
+      for(let i=0;i<n;i++) html += `<div class="card"><div class="jug"><span class="dot" style="background:${COLORES[i]}"></span><span class="nm">${esc(nombre(p,i))}</span>${stepper('ap',i,c.ap[i],0,r)}</div></div>`;
+      html += `<div class="info">${t.apuestasSuma(sumAp,r)}</div>
+      <div class="acc"><button class="btn" data-a="confAp">${t.confirmarAp}</button></div>`;
+    } else {
+      const sumG = c.gan.reduce((a,b)=>a+b,0);
+      for(let i=0;i<n;i++){
+        const pts = puntua(c.ap[i], c.gan[i], r, c.gri[i], c.sir[i], p.simple);
+        const bonusOn = !p.simple && c.gan[i]>0;
+        html += `<div class="card"><div class="jug"><span class="dot" style="background:${COLORES[i]}"></span><span class="nm">${esc(nombre(p,i))}</span><span class="apu">${t.apuesta} ${c.ap[i]}</span><span class="pts ${pts>0?'pos':pts<0?'neg':''}">${signo(pts)}</span></div>
+        <div class="sub2"><div class="t">${t.bazas}</div>${stepper('gan',i,c.gan[i],0,r)}</div>
+        ${p.simple?'':`
+        <div class="sub2 ${bonusOn?'':'off'}"><div class="t">🐂 ${t.grifos}<small>${t.grifosD}</small></div>${stepper('gri',i,c.gri[i],0,6)}</div>
+        <div class="sub2 ${bonusOn?'':'off'}"><div class="t">🧜 ${t.sirena}<small>${t.sirenaD}</small></div>${stepper('sir',i,c.sir[i],0,6)}</div>`}
+        </div>`;
+      }
+      html += (p.simple?'':`<div class="info">${t.bonusSolo}</div>`) +
+        `<div class="aviso ${sumG===r?'ok':'ko'}">${sumG===r?t.sumaOk(r):t.sumaKo(sumG,r)}</div>
+        <div class="acc"><button class="btn sec" data-a="volverAp">‹ ${t.volverAp}</button><button class="btn" data-a="guardarR">${t.guardar}</button></div>`;
+    }
+    $app.innerHTML = html;
+    return;
+  }
+  if (p.fase==='tablero'){
+    $app.innerHTML = `<div class="top"><button class="ib" data-a="salir">‹</button><h2>${t.clasif}</h2><button class="ib vacio"></button></div>
+    <div class="info">${t.rondaDe(p.rondas.length,p.total)} · ${p.simple?t.modoS:t.modoN}</div>
+    ${htmlClasif(p,true)}${htmlTabla(p)}
+    <div class="acc">${p.rondas.length<p.total
+      ? `<button class="btn" data-a="siguiente">${t.siguiente}</button>`
+      : `<button class="btn oro" data-a="verFinal">${t.verFinal}</button>`}</div>
+    ${p.rondas.length? `<div class="acc"><button class="btn sec" data-a="deshacer">↶ ${t.deshacer}</button></div>`:''}
+    <div class="pie"><button data-a="abandonar">${t.abandonar}</button></div>`;
+    return;
+  }
+  if (p.fase==='fin'){ rFinal(p, false); }
+}
+
+function htmlClasif(p, conUlt){
+  const cl = clasificacion(p), k = p.rondas.length-1;
+  return `<div class="clas">${cl.map(o=>{
+    const u = conUlt && k>=0 ? ptsRonda(p,k,o.i) : null;
+    return `<div class="fila ${o.pos===1?'lider':''}"><span class="pos">${o.pos}</span><span class="dot" style="background:${COLORES[o.i]}"></span><span class="nm">${esc(nombre(p,o.i))}</span>
+    ${u!==null?`<span class="ult" style="color:${u>0?'var(--verde)':u<0?'var(--rojo)':'var(--gris)'}">${signo(u)}</span>`:''}<span class="tot">${o.v}</span></div>`;}).join('')}</div>`;
+}
+
+function htmlTabla(p){
+  if(!p.rondas.length) return '';
+  const tot = totales(p);
+  let h = `<div class="tabla"><table><tr><th class="nm"></th>${p.rondas.map((_,k)=>`<th>${k+1}</th>`).join('')}<th>${t.total}</th></tr>`;
+  p.nombres.forEach((_,i)=>{
+    h += `<tr><td class="nm">${esc(nombre(p,i))}</td>`;
+    p.rondas.forEach((r,k)=>{
+      const v = ptsRonda(p,k,i), ok = r.ap[i]===r.gan[i];
+      h += `<td class="${ok?'ok':'ko'}">${signo(v)}<span class="ap">${r.gan[i]}/${r.ap[i]}</span></td>`;
+    });
+    h += `<td class="tot">${tot[i]}</td></tr>`;
+  });
+  return h + `</table></div>`;
+}
+
+function rFinal(p, desdeHist){
+  const cl = clasificacion(p), gan = cl.filter(o=>o.pos===1);
+  const fecha = new Date(p.fecha).toLocaleDateString(L);
+  $app.innerHTML = `<div class="top"><button class="ib" data-a="${desdeHist?'historial':'menu'}">‹</button><h2></h2>${desdeHist?`<button class="ib" data-a="borrarH">🗑</button>`:'<button class="ib vacio"></button>'}</div>
+  <div class="final"><div class="corona">🏆</div>
+  <h2>${gan.length>1?t.empate:t.gana}</h2>
+  <div class="gan">${gan.map(o=>esc(nombre(p,o.i))).join(' · ')}</div>
+  ${gan.length>1?`<div class="info">${t.comparten}</div>`:''}
+  <div class="info">${fecha} · ${p.simple?t.modoS:t.modoN} · ${t.rondasN(p.total)}</div></div>
+  <div class="greca"></div>
+  ${htmlClasif(p,false)}${htmlTabla(p)}
+  ${desdeHist?'':`<div class="acc"><button class="btn" data-a="revancha">${t.revancha}</button></div>
+  <div class="acc"><button class="btn sec" data-a="deshacer">↶ ${t.deshacer}</button><button class="btn sec" data-a="menu">${t.menu}</button></div>`}`;
+}
+
+function rHistorial(){
+  const h = ls.get(K_HIST,[]);
+  $app.innerHTML = `<div class="top"><button class="ib" data-a="menu">‹</button><h2>${t.historial}</h2><button class="ib vacio"></button></div>
+  ${h.length? `<div class="hist">${h.map((p,k)=>{
+    const cl = clasificacion(p), gan = cl.filter(o=>o.pos===1);
+    return `<button class="h" data-a="verH" data-v="${k}"><div class="f">${new Date(p.fecha).toLocaleString(L,{dateStyle:'medium',timeStyle:'short'})} · ${p.simple?t.modoS:t.modoN}</div>
+    <div class="g">🏆 ${gan.map(o=>esc(nombre(p,o.i))+' ('+o.v+')').join(' · ')}</div>
+    <div class="o">${cl.filter(o=>o.pos!==1).map(o=>esc(nombre(p,o.i))+' '+o.v).join(' · ')}</div></button>`;}).join('')}</div>`
+  : `<div class="vacio2">${t.sinHist}</div>`}`;
+}
+function rDetalle(){ const h = ls.get(K_HIST,[]); if(!h[verHist]){ pantalla='historial'; return render(); } rFinal(h[verHist], true); }
+
+/* ============ MODALES ============ */
+function modal(html){ $modal.innerHTML = `<div class="modal" data-a="cerrarM"><div class="caja">${html}</div></div>`; }
+function cerrarModal(){ $modal.innerHTML=''; }
+let accionConfirm = null;
+function confirmar(texto, fn){
+  accionConfirm = fn;
+  modal(`<div class="confirm"><p>${texto}</p><div class="acc"><button class="btn sec" data-a="cerrarM">${t.no}</button><button class="btn" data-a="okConf">${t.si}</button></div></div>`);
+}
+function modalReglas(){ modal(`<h3>${t.comoPuntua}</h3>${t.reglas}<div class="acc"><button class="btn sec" data-a="cerrarM">${t.cerrar}</button></div>`); }
+function modalLegal(){ modal(`<h3>${t.avisoLegal}</h3>${t.legal.map(([a,b])=>`<h4>${a}</h4><p>${b}</p>`).join('')}<p style="margin-top:14px;text-align:center;color:var(--gris)">Mino Dice · ${VERSION}</p><div class="acc"><button class="btn sec" data-a="cerrarM">${t.cerrar}</button></div>`); }
+function modalIdioma(){ modal(`<h3>${t.idiomaT}</h3><div class="idiomas">${IDIOMAS.map(k=>`<button class="${k===L?'on':''}" data-a="setL" data-v="${k}">${T[k].idioma}</button>`).join('')}</div><div class="acc"><button class="btn sec" data-a="cerrarM">${t.cerrar}</button></div>`); }
+
+/* ============ LÓGICA ============ */
+function nuevaRondaCur(){
+  const n = partida.nombres.length, z = ()=>Array(n).fill(0);
+  partida.cur = { ap:z(), gan:z(), gri:z(), sir:z() };
+  partida.fase = 'apuestas';
+}
+function empezarPartida(nombres, simple){
+  partida = { id:Date.now(), fecha:Date.now(), nombres:nombres.slice(), simple, total:rondasPara(nombres.length), rondas:[], fase:'apuestas' };
+  nuevaRondaCur(); guardar(); pantalla='juego'; render();
+}
+function guardarEnHistorial(p){
+  const h = ls.get(K_HIST,[]).filter(x=>x.id!==p.id);
+  const copia = JSON.parse(JSON.stringify(p)); delete copia.cur;
+  h.unshift(copia); ls.set(K_HIST,h);
+}
+function quitarDeHistorial(id){ ls.set(K_HIST, ls.get(K_HIST,[]).filter(x=>x.id!==id)); }
+function confeti(){
+  for(let i=0;i<70;i++){
+    const d = document.createElement('div'); d.className='confeti';
+    d.style.left = Math.random()*100+'vw';
+    d.style.background = ['#c99a3e','#b3532f','#f1d58a','#3f7a3a','#2f6fa3'][i%5];
+    d.style.animationDuration = (2.2+Math.random()*2)+'s';
+    d.style.animationDelay = (Math.random()*.8)+'s';
+    d.style.borderRadius = i%3? '2px':'50%';
+    document.body.appendChild(d); setTimeout(()=>d.remove(), 5200);
+  }
+}
+
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-a]'); if(!b) return;
+  const a = b.dataset.a, v = b.dataset.v;
+  if (a!=='cerrarM' || b.classList.contains('btn')) clic();
+  switch(a){
+    case 'menu': cerrarModal(); pantalla='menu'; render(); break;
+    case 'idioma': modalIdioma(); break;
+    case 'setL': L=v; t=T[L]; ls.set(K_IDIOMA,L); cerrarModal(); render(); break;
+    case 'reglas': modalReglas(); break;
+    case 'legal': modalLegal(); break;
+    case 'cerrarM': if(e.target===b || b.classList.contains('btn')) cerrarModal(); break;
+    case 'okConf': { const f=accionConfirm; accionConfirm=null; cerrarModal(); f&&f(); break; }
+    case 'nueva':
+      if (partida && partida.fase!=='fin') confirmar(t.nuevaQ, ()=>{ partida=null; guardar(); pantalla='setup'; render(); });
+      else { pantalla='setup'; render(); }
+      break;
+    case 'continuar': pantalla='juego'; render(); break;
+    case 'historial': pantalla='historial'; render(); break;
+    case 'verH': verHist=+v; pantalla='detalle'; render(); break;
+    case 'borrarH': confirmar(t.borrarQ, ()=>{ const h=ls.get(K_HIST,[]); h.splice(verHist,1); ls.set(K_HIST,h); pantalla='historial'; render(); }); break;
+    case 'nj': setup.n=+v; render(); break;
+    case 'modo': setup.simple = v==='1'; render(); break;
+    case 'empezar': empezarPartida(setup.nombres.slice(0,setup.n).map(s=>s.trim()), setup.simple); break;
+    case 'st': {
+      const c = partida.cur, campo=b.dataset.c, i=+b.dataset.i, d=+b.dataset.d, r=partida.rondas.length+1;
+      const max = (campo==='ap'||campo==='gan') ? r : 6;
+      c[campo][i] = Math.max(0, Math.min(max, c[campo][i]+d));
+      if (campo==='gan' && c.gan[i]===0){ c.gri[i]=0; c.sir[i]=0; }
+      guardar(); render(); break;
+    }
+    case 'confAp':
+      partida.cur.gan = partida.cur.ap.slice();  // se precarga con la apuesta: si todos aciertan, solo guardar
+      partida.fase='resultados'; guardar(); render(); break;
+    case 'volverAp': partida.fase='apuestas'; guardar(); render(); break;
+    case 'guardarR': {
+      const c = partida.cur;
+      partida.rondas.push({ ap:c.ap.slice(), gan:c.gan.slice(), gri:c.gri.slice(), sir:c.sir.slice() });
+      partida.fase='tablero'; delete partida.cur;
+      guardar(); render(); break;
+    }
+    case 'tabla': {
+      const p=partida;
+      modal(`<h3>${t.clasif}</h3>${p.rondas.length?htmlClasif(p,true)+htmlTabla(p):`<div class="vacio2">—</div>`}<div class="acc"><button class="btn sec" data-a="cerrarM">${t.cerrar}</button></div>`);
+      break;
+    }
+    case 'siguiente': nuevaRondaCur(); guardar(); render(); break;
+    case 'verFinal':
+      partida.fase='fin'; guardarEnHistorial(partida); guardar(); render(); fanfarria(); confeti(); break;
+    case 'deshacer': {
+      if (partida.fase==='fin') quitarDeHistorial(partida.id);
+      const r = partida.rondas.pop();
+      partida.cur = { ap:r.ap, gan:r.gan, gri:r.gri, sir:r.sir };
+      partida.fase='resultados'; guardar(); pantalla='juego'; render(); break;
+    }
+    case 'salir': confirmar(t.salirQ, ()=>{ pantalla='menu'; render(); }); break;
+    case 'abandonar': confirmar(t.abandonarQ, ()=>{ partida=null; guardar(); pantalla='menu'; render(); }); break;
+    case 'revancha': {
+      const p = partida;
+      setup = { n:p.nombres.length, nombres:[...p.nombres, '','','','','',''].slice(0,6), simple:p.simple };
+      empezarPartida(p.nombres, p.simple); break;
+    }
+  }
+});
+document.addEventListener('input', e=>{
+  if (e.target.dataset.nom!==undefined) setup.nombres[+e.target.dataset.nom] = e.target.value;
+});
+// Evitar zoom con doble toque en iOS
+let ultimoToque = 0;
+document.addEventListener('touchend', e=>{ const a=Date.now(); if(a-ultimoToque<300 && !e.target.closest('input')) e.preventDefault(); ultimoToque=a; }, {passive:false});
+
+/* ============ SPLASH ============ */
+const $splash = document.getElementById('splash');
+document.getElementById('splashSub').textContent = t.sub;
+document.getElementById('splashTap').textContent = t.tap;
+$splash.addEventListener('click', ()=>{
+  audio(); melodiaIntro();
+  $splash.classList.add('fuera');
+  setTimeout(()=>$splash.remove(), 600);
+}, {once:true});
+
+render();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
