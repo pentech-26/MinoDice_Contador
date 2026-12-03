@@ -1,12 +1,14 @@
 // Mino Dice · Contador — PenTech
 // Subir CACHE en cada cambio publicado.
-const CACHE = 'mino-dice-v1';
+const CACHE = 'mino-dice-v3';
 const ARCHIVOS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
+  './icono-app.jpg',
+  './splash.jpg',
   './icon-maskable-512.png',
   './apple-touch-icon.png'
 ];

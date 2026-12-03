@@ -7,9 +7,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mino Dice">
-<meta name="theme-color" content="#2a1810">
+<meta name="theme-color" content="#2e0f08">
 <title>Mino Dice · Contador</title>
 <link rel="manifest" href="manifest.json">
+<link rel="preload" as="image" href="splash.jpg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,8 +18,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --piedra:#f1e7d3; --piedra2:#e4d5b8; --tinta:#2a1810; --terracota:#b3532f; --terracota2:#8e3a20;
-  --oro:#c99a3e; --oro2:#f1d58a; --verde:#3f7a3a; --rojo:#b02a22; --gris:#8a7a66;
+  --piedra:#f4ead8; --piedra2:#e6d3b3; --tinta:#2e140b; --terracota:#c4221a; --terracota2:#7e130e;
+  --oro:#d9a02a; --oro2:#ffd970; --verde:#3f7a3a; --rojo:#b02a22; --gris:#8a7a66;
   --sab:env(safe-area-inset-bottom,0px); --sat:env(safe-area-inset-top,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
@@ -33,16 +34,16 @@ h1,h2,h3,.cinzel{font-family:'Cinzel',serif}
 
 /* greca */
 .greca{height:14px;margin:10px 0;background:
- url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 13H6V3H18V9H12V6' fill='none' stroke='%23c99a3e' stroke-width='2'/%3E%3Cpath d='M12 6H15' fill='none' stroke='%23c99a3e' stroke-width='2'/%3E%3Cpath d='M6 13H28' fill='none' stroke='%23c99a3e' stroke-width='2'/%3E%3C/svg%3E") repeat-x;opacity:.9}
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 13H6V3H18V9H12V6' fill='none' stroke='%23d9a02a' stroke-width='2'/%3E%3Cpath d='M12 6H15' fill='none' stroke='%23d9a02a' stroke-width='2'/%3E%3Cpath d='M6 13H28' fill='none' stroke='%23d9a02a' stroke-width='2'/%3E%3C/svg%3E") repeat-x;opacity:.9}
 
 /* splash */
-#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:radial-gradient(circle at 50% 40%,#5a2c18 0,#2a1810 70%);color:var(--oro2);text-align:center;transition:opacity .5s}
-#splash svg.lab{width:min(78vw,360px);height:auto;opacity:.95}
-#splash h1{font-size:clamp(40px,12vw,64px);letter-spacing:.06em;font-weight:800;margin-top:18px;
-  background:linear-gradient(180deg,#fbe7a6,#c99a3e);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 0 rgba(0,0,0,.15)}
-#splash .sub{font-family:'Cinzel',serif;letter-spacing:.35em;font-size:14px;color:#e8c98a;margin-top:4px}
-#splash .tap{margin-top:46px;font-size:17px;font-weight:800;letter-spacing:.08em;color:#fff3d6;animation:lat 1.6s ease-in-out infinite}
+#splash{position:fixed;inset:0;z-index:50;overflow:hidden;background:#160604;transition:opacity .5s}
+#splash .fondo{position:absolute;inset:0;background:url(splash.jpg) center top/cover no-repeat;animation:ent 1.2s ease-out both}
+@keyframes ent{from{transform:scale(1.08);opacity:0}to{transform:none;opacity:1}}
+#splash .tap{position:absolute;left:0;right:0;bottom:0;padding:70px 16px calc(var(--sab) + 34px);text-align:center;
+  background:linear-gradient(to top,rgba(22,6,4,.85) 0,rgba(22,6,4,.55) 55%,transparent 100%);
+  font-size:19px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ffe9b0;text-shadow:0 2px 6px rgba(0,0,0,.9)}
+#splash .tap span{display:inline-block;animation:lat 1.6s ease-in-out 1.2s infinite both}
 @keyframes lat{0%,100%{opacity:.35}50%{opacity:1}}
 #splash.fuera{opacity:0;pointer-events:none}
 
@@ -55,15 +56,15 @@ h1,h2,h3,.cinzel{font-family:'Cinzel',serif}
 
 /* menú */
 .logo{display:flex;flex-direction:column;align-items:center;margin:8px 0 4px}
-.logo img{width:118px;height:118px;border-radius:26px;box-shadow:0 8px 22px rgba(90,36,18,.35)}
+.logo img{width:132px;height:132px;border-radius:30px;box-shadow:0 8px 22px rgba(90,20,10,.4)}
 .logo h1{font-size:34px;color:var(--terracota2);margin-top:12px;letter-spacing:.05em}
 .logo .sub{font-family:'Cinzel',serif;letter-spacing:.3em;font-size:12px;color:var(--gris)}
 .menu{display:flex;flex-direction:column;gap:12px;margin-top:22px}
 .btn{display:block;width:100%;padding:16px;border-radius:16px;font-weight:800;font-size:17px;text-align:center;
-  background:linear-gradient(180deg,#c9653e,var(--terracota2));color:#fff6e4;box-shadow:0 4px 0 #6b2a15,0 8px 16px rgba(90,36,18,.25)}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #6b2a15}
+  background:linear-gradient(180deg,#d8352a,var(--terracota2));color:#fff6e4;box-shadow:0 4px 0 #4e0b07,0 8px 16px rgba(90,20,10,.28)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #4e0b07}
 .btn.sec{background:#fff8ea;color:var(--terracota2);box-shadow:0 3px 0 var(--piedra2);border:1.5px solid var(--piedra2)}
-.btn.oro{background:linear-gradient(180deg,#e3bb5e,#b8862c);color:#2a1810;box-shadow:0 4px 0 #7d5a1a}
+.btn.oro{background:linear-gradient(180deg,#ffd25e,#d59a1e);color:#2e140b;box-shadow:0 4px 0 #8a5a0c}
 .btn:disabled{opacity:.45}
 .btn small{display:block;font-weight:600;font-size:12px;opacity:.85;margin-top:2px}
 .pie{margin-top:30px;text-align:center;font-size:12px;color:var(--gris);line-height:1.7}
@@ -77,7 +78,7 @@ h1,h2,h3,.cinzel{font-family:'Cinzel',serif}
 .chip.on{background:var(--terracota);color:#fff;border-color:var(--terracota2)}
 .modo{display:flex;flex-direction:column;gap:8px}
 .modo button{text-align:left;padding:12px 14px;border-radius:12px;background:#f3e9d6;border:2px solid transparent}
-.modo button.on{border-color:var(--terracota);background:#fbe3d6}
+.modo button.on{border-color:var(--terracota);background:#fbdcd6}
 .modo b{display:block;font-size:16px}
 .modo span{font-size:13px;color:#6b5a48}
 .nombre{display:flex;align-items:center;gap:10px;margin-top:8px}
@@ -161,31 +162,15 @@ td.ok{color:var(--verde);font-weight:800} td.ko{color:var(--rojo);font-weight:80
 .modal ul{padding-left:18px}
 .idiomas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .idiomas button{padding:14px;border-radius:12px;background:#fffaf0;border:2px solid var(--piedra2);font-weight:800;font-size:16px}
-.idiomas button.on{border-color:var(--terracota);background:#fbe3d6}
+.idiomas button.on{border-color:var(--terracota);background:#fbdcd6}
 .confirm p{text-align:center;font-size:16px;font-weight:700;margin:6px 0 4px}
 </style>
 </head>
 <body>
 
 <div id="splash">
-  <svg class="lab" viewBox="0 0 200 200" fill="none" stroke="#c99a3e" stroke-width="4" stroke-linecap="square">
-    <circle cx="100" cy="100" r="94" stroke-width="3" opacity=".6"/>
-    <path d="M100 14 A86 86 0 1 1 30 50"/>
-    <path d="M100 28 A72 72 0 1 0 166 72"/>
-    <path d="M100 42 A58 58 0 1 1 52 70"/>
-    <path d="M100 56 A44 44 0 1 0 140 82"/>
-    <path d="M100 70 A30 30 0 1 1 76 84"/>
-    <path d="M30 50 L44 58 M166 72 L152 76 M52 70 L64 76 M140 82 L128 86" opacity=".8"/>
-    <g transform="translate(100 100)">
-      <path d="M-20 -6 C-34 -8 -38 -22 -33 -30 C-30 -20 -24 -15 -14 -14Z" fill="#f1d58a" stroke="none"/>
-      <path d="M20 -6 C34 -8 38 -22 33 -30 C30 -20 24 -15 14 -14Z" fill="#f1d58a" stroke="none"/>
-      <rect x="-18" y="-16" width="36" height="36" rx="7" fill="#fbf4e4" stroke="#5a2412" stroke-width="2.5"/>
-      <g fill="#3a1c10" stroke="none"><circle cx="-8" cy="-6" r="3.4"/><circle cx="8" cy="-6" r="3.4"/><circle cx="0" cy="2" r="3.4"/><circle cx="-8" cy="10" r="3.4"/><circle cx="8" cy="10" r="3.4"/></g>
-    </g>
-  </svg>
-  <h1>MINO DICE</h1>
-  <div class="sub" id="splashSub">CONTADOR</div>
-  <div class="tap" id="splashTap">Toca para empezar</div>
+  <div class="fondo" role="img" aria-label="Mino Dice"></div>
+  <div class="tap"><span id="splashTap">Toca para empezar</span></div>
 </div>
 
 <div class="app" id="app"></div>
@@ -194,7 +179,7 @@ td.ok{color:var(--verde);font-weight:800} td.ko{color:var(--rojo);font-weight:80
 <script>
 'use strict';
 const VERSION = 'v1.0';
-const COLORES = ['#b3532f','#2f6fa3','#3f7a3a','#c99a3e','#7a3f8f','#2a1810'];
+const COLORES = ['#c4221a','#2f6fa3','#3f7a3a','#c99a3e','#7a3f8f','#2a1810'];
 const K_PARTIDA = 'md_partida', K_HIST = 'md_historial', K_IDIOMA = 'md_idioma';
 
 /* ============ TEXTOS ============ */
@@ -509,7 +494,7 @@ function rMenu(){
   const enCurso = partida && partida.fase!=='fin';
   $app.innerHTML = `
   <div class="top"><button class="ib" data-a="idioma" aria-label="${t.idiomaT}">🌐</button><h2></h2><button class="ib" data-a="reglas" aria-label="${t.comoPuntua}">?</button></div>
-  <div class="logo"><img src="icon-512.png" alt=""><h1>MINO DICE</h1><div class="sub">${t.sub}</div></div>
+  <div class="logo"><img src="icono-app.jpg" alt=""><h1>MINO DICE</h1><div class="sub">${t.sub}</div></div>
   <div class="greca"></div>
   <div class="menu">
     ${enCurso ? `<button class="btn oro" data-a="continuar">${t.continuar}<small>${t.contRonda(Math.min(partida.rondas.length+1,partida.total),partida.total)} · ${partida.nombres.length} ${t.jugadores.toLowerCase()}</small></button>`:''}
@@ -672,7 +657,7 @@ function confeti(){
   for(let i=0;i<70;i++){
     const d = document.createElement('div'); d.className='confeti';
     d.style.left = Math.random()*100+'vw';
-    d.style.background = ['#c99a3e','#b3532f','#f1d58a','#3f7a3a','#2f6fa3'][i%5];
+    d.style.background = ['#d9a02a','#c4221a','#ffd970','#7a3a1c','#fff3d6'][i%5];
     d.style.animationDuration = (2.2+Math.random()*2)+'s';
     d.style.animationDelay = (Math.random()*.8)+'s';
     d.style.borderRadius = i%3? '2px':'50%';
@@ -752,7 +737,6 @@ document.addEventListener('touchend', e=>{ const a=Date.now(); if(a-ultimoToque<
 
 /* ============ SPLASH ============ */
 const $splash = document.getElementById('splash');
-document.getElementById('splashSub').textContent = t.sub;
 document.getElementById('splashTap').textContent = t.tap;
 $splash.addEventListener('click', ()=>{
   audio(); melodiaIntro();
