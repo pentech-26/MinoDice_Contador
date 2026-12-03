@@ -1,6 +1,6 @@
 // Mino Dice · Contador — PenTech
 // Subir CACHE en cada cambio publicado.
-const CACHE = 'mino-dice-v3';
+const CACHE = 'mino-dice-v4';
 const ARCHIVOS = [
   './',
   './index.html',

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="splash">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -18,15 +18,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --piedra:#f4ead8; --piedra2:#e6d3b3; --tinta:#2e140b; --terracota:#c4221a; --terracota2:#7e130e;
-  --oro:#d9a02a; --oro2:#ffd970; --verde:#3f7a3a; --rojo:#b02a22; --gris:#8a7a66;
+  --piedra:#e6d5b5; --piedra2:#d3b884; --tinta:#2e140b; --terracota:#c4221a; --terracota2:#7e130e;
+  --oro:#d9a02a; --oro2:#ffd970; --verde:#2f6b2c; --rojo:#a8231c; --gris:#6b4a32;
+  --hoja:#fffaf0; --hoja2:#f3e6cb; --borde:#d1ab62; --texto2:#5a3b26;
   --sab:env(safe-area-inset-bottom,0px); --sat:env(safe-area-inset-top,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
-html,body{height:100%;overscroll-behavior:none}
-body{font-family:'Nunito',system-ui,sans-serif;color:var(--tinta);background:var(--piedra);
-  background-image:radial-gradient(circle at 20% 10%,#f8f0de 0,transparent 50%),radial-gradient(circle at 90% 90%,#e8d8b8 0,transparent 55%);
+html{background:var(--piedra)}
+html,body{min-height:100%;overscroll-behavior:none}
+/* El iPhone pinta la franja inferior (que no es de la app) con el color del body:
+   oscuro mientras se ve la entrada, pergamino después */
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--tinta);background:var(--piedra);position:relative;z-index:0;min-height:100vh;
   -webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+body.splash,html.splash{background:#160604}
+/* pergamino tostado: capa fija para que no haya cortes al hacer scroll */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(ellipse at 50% 0%,rgba(255,246,224,.75) 0,transparent 60%),
+   radial-gradient(ellipse at 50% 120%,rgba(140,90,40,.28) 0,transparent 60%),
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+   var(--piedra)}
+body.splash::before{display:none}
+::placeholder{color:#9b7b58;opacity:1}
 button{font-family:inherit;cursor:pointer;border:none;color:inherit;background:none}
 input{font-family:inherit;-webkit-user-select:text;user-select:text}
 h1,h2,h3,.cinzel{font-family:'Cinzel',serif}
@@ -40,7 +53,7 @@ h1,h2,h3,.cinzel{font-family:'Cinzel',serif}
 #splash{position:fixed;inset:0;z-index:50;overflow:hidden;background:#160604;transition:opacity .5s}
 #splash .fondo{position:absolute;inset:0;background:url(splash.jpg) center top/cover no-repeat;animation:ent 1.2s ease-out both}
 @keyframes ent{from{transform:scale(1.08);opacity:0}to{transform:none;opacity:1}}
-#splash .tap{position:absolute;left:0;right:0;bottom:0;padding:70px 16px calc(var(--sab) + 34px);text-align:center;
+#splash .tap{position:absolute;left:0;right:0;bottom:0;padding:80px 16px 16px;text-align:center;
   background:linear-gradient(to top,rgba(22,6,4,.85) 0,rgba(22,6,4,.55) 55%,transparent 100%);
   font-size:19px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ffe9b0;text-shadow:0 2px 6px rgba(0,0,0,.9)}
 #splash .tap span{display:inline-block;animation:lat 1.6s ease-in-out 1.2s infinite both}
@@ -50,88 +63,116 @@ h1,h2,h3,.cinzel{font-family:'Cinzel',serif}
 /* cabeceras */
 .top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .top h2{flex:1;font-size:21px;text-align:center;color:var(--terracota2)}
-.ib{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff8ea;border:1.5px solid var(--piedra2);font-size:19px;flex:none}
-.ib:active{transform:scale(.94)}
+.ib{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:20px;font-weight:800;color:var(--terracota2);
+  background:linear-gradient(180deg,#fffaf0,#efdfbf);border:2px solid var(--borde);box-shadow:0 2px 0 #b8914a}
+.ib:active{transform:translateY(2px);box-shadow:none}
 .ib.vacio{visibility:hidden}
 
 /* menú */
 .logo{display:flex;flex-direction:column;align-items:center;margin:8px 0 4px}
-.logo img{width:132px;height:132px;border-radius:30px;box-shadow:0 8px 22px rgba(90,20,10,.4)}
-.logo h1{font-size:34px;color:var(--terracota2);margin-top:12px;letter-spacing:.05em}
-.logo .sub{font-family:'Cinzel',serif;letter-spacing:.3em;font-size:12px;color:var(--gris)}
-.menu{display:flex;flex-direction:column;gap:12px;margin-top:22px}
-.btn{display:block;width:100%;padding:16px;border-radius:16px;font-weight:800;font-size:17px;text-align:center;
-  background:linear-gradient(180deg,#d8352a,var(--terracota2));color:#fff6e4;box-shadow:0 4px 0 #4e0b07,0 8px 16px rgba(90,20,10,.28)}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #4e0b07}
-.btn.sec{background:#fff8ea;color:var(--terracota2);box-shadow:0 3px 0 var(--piedra2);border:1.5px solid var(--piedra2)}
-.btn.oro{background:linear-gradient(180deg,#ffd25e,#d59a1e);color:#2e140b;box-shadow:0 4px 0 #8a5a0c}
+.logo img{width:132px;height:132px;border-radius:30px;box-shadow:0 0 0 3px var(--oro),0 10px 24px rgba(70,20,8,.45)}
+.logo h1{font-size:34px;color:var(--terracota2);margin-top:14px;letter-spacing:.05em;text-shadow:0 1px 0 #fff3d6}
+.logo .sub{font-family:'Cinzel',serif;letter-spacing:.3em;font-size:12px;color:var(--gris);font-weight:800}
+.menu{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+
+/* botones con aire griego */
+.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;width:100%;padding:16px 18px 20px;border-radius:14px;
+  font-family:'Cinzel',serif;font-weight:800;font-size:17px;letter-spacing:.04em;text-align:center;color:#fff3d6;text-shadow:0 1px 2px rgba(0,0,0,.45);
+  background:
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8' viewBox='0 0 20 8'%3E%3Cpath d='M0 7H4V1H12V5H8V3M4 7H20' fill='none' stroke='%23ffd970' stroke-width='1.3' opacity='.75'/%3E%3C/svg%3E") left 10px bottom 6px/20px 8px repeat-x,
+   linear-gradient(180deg,#dc3a2c 0,#a81b14 55%,#7e130e 100%);
+  background-clip:padding-box;border:2px solid #e3b24a;
+  box-shadow:inset 0 0 0 2px #7e130e,inset 0 0 0 3px rgba(255,217,112,.45),0 4px 0 #4e0b07,0 8px 16px rgba(70,15,8,.3)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px #7e130e,inset 0 0 0 3px rgba(255,217,112,.45),0 1px 0 #4e0b07}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.sec{color:var(--terracota2);text-shadow:0 1px 0 #fff;padding:15px 18px;
+  background:linear-gradient(180deg,#fffaf0 0,#f1e2c2 100%);border:2px solid var(--borde);
+  box-shadow:inset 0 0 0 3px #fffaf0,inset 0 0 0 4px rgba(209,171,98,.55),0 4px 0 #b08640,0 8px 14px rgba(70,30,10,.14)}
+.btn.sec:active{box-shadow:inset 0 0 0 3px #fffaf0,inset 0 0 0 4px rgba(209,171,98,.55),0 1px 0 #b08640}
+.btn.oro{color:#3a1a0a;text-shadow:0 1px 0 rgba(255,240,200,.7);padding:15px 18px;
+  background:linear-gradient(180deg,#ffe48a 0,#e9b43a 55%,#c98d1a 100%);border:2px solid #8a5a0c;
+  box-shadow:inset 0 0 0 2px #fff0b8,inset 0 0 0 3px rgba(138,90,12,.4),0 4px 0 #6e4508,0 8px 16px rgba(70,40,5,.3)}
+.btn.oro:active{box-shadow:inset 0 0 0 2px #fff0b8,0 1px 0 #6e4508}
 .btn:disabled{opacity:.45}
-.btn small{display:block;font-weight:600;font-size:12px;opacity:.85;margin-top:2px}
-.pie{margin-top:30px;text-align:center;font-size:12px;color:var(--gris);line-height:1.7}
-.pie button{text-decoration:underline;color:var(--terracota2);font-weight:700;font-size:12px}
+.btn small{flex-basis:100%;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;letter-spacing:0;opacity:.9;margin-top:-4px;text-shadow:none}
+
+/* pie y aviso legal */
+.pie{margin-top:34px;text-align:center;font-size:13px;color:var(--gris);line-height:1.6;font-weight:600}
+.btn-legal{display:inline-block;margin-top:8px;padding:7px 18px;border-radius:999px;font-weight:800;font-size:13px;color:var(--terracota2);
+  background:var(--hoja);border:1.5px solid var(--borde);box-shadow:0 2px 0 #b8914a}
+.btn-legal:active{transform:translateY(2px);box-shadow:none}
+.pieVer{font-size:12px;margin-top:6px;opacity:.85}
+.pie .lnk{text-decoration:underline;color:var(--terracota2);font-weight:800;font-size:13px}
 
 /* tarjetas */
-.card{background:#fffaf0;border:1.5px solid var(--piedra2);border-radius:18px;padding:14px;margin-top:12px;box-shadow:0 2px 8px rgba(90,36,18,.06)}
-.lbl{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);margin-bottom:8px}
+.card{background:var(--hoja);border:1.5px solid var(--borde);border-radius:18px;padding:14px;margin-top:14px;
+  box-shadow:0 3px 0 #d7bd8c,0 8px 16px rgba(70,30,10,.12)}
+.lbl{font-family:'Cinzel',serif;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--terracota2);margin-bottom:10px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{flex:1;min-width:52px;padding:12px 6px;border-radius:12px;background:#f3e9d6;font-weight:800;font-size:18px;border:2px solid transparent}
-.chip.on{background:var(--terracota);color:#fff;border-color:var(--terracota2)}
-.modo{display:flex;flex-direction:column;gap:8px}
-.modo button{text-align:left;padding:12px 14px;border-radius:12px;background:#f3e9d6;border:2px solid transparent}
-.modo button.on{border-color:var(--terracota);background:#fbdcd6}
-.modo b{display:block;font-size:16px}
-.modo span{font-size:13px;color:#6b5a48}
-.nombre{display:flex;align-items:center;gap:10px;margin-top:8px}
-.nombre .num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
-.nombre input{flex:1;padding:12px;border-radius:12px;border:1.5px solid var(--piedra2);background:#fff;font-size:16px;font-weight:700;color:var(--tinta)}
-.info{font-size:14px;color:#6b5a48;margin-top:10px;text-align:center}
+.chip{flex:1;min-width:52px;padding:12px 6px;border-radius:12px;font-family:'Cinzel',serif;font-weight:800;font-size:20px;color:var(--tinta);
+  background:var(--hoja2);border:2px solid var(--piedra2);box-shadow:0 3px 0 #c9aa70}
+.chip:active{transform:translateY(2px);box-shadow:none}
+.chip.on{background:linear-gradient(180deg,#dc3a2c,#a81b14);color:#fff3d6;border-color:#e3b24a;box-shadow:inset 0 0 0 2px #7e130e,0 3px 0 #4e0b07}
+.modo{display:flex;flex-direction:column;gap:10px}
+.modo button{text-align:left;padding:12px 14px;border-radius:12px;background:var(--hoja2);border:2px solid var(--piedra2)}
+.modo button.on{border-color:var(--terracota);background:#fbe0d8;box-shadow:inset 4px 0 0 var(--terracota)}
+.modo b{display:block;font-size:16px;font-family:'Cinzel',serif}
+.modo span{font-size:14px;color:var(--texto2)}
+.nombre{display:flex;align-items:center;gap:10px;margin-top:10px}
+.nombre .num{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none;box-shadow:0 0 0 2px #fffaf0,0 0 0 3.5px var(--borde)}
+.nombre input{flex:1;padding:12px;border-radius:12px;border:2px solid var(--piedra2);background:#fff;font-size:16px;font-weight:700;color:var(--tinta)}
+.nombre input:focus{outline:none;border-color:var(--oro);box-shadow:0 0 0 3px rgba(217,160,42,.25)}
+.info{font-size:14px;color:var(--texto2);margin-top:10px;text-align:center;font-weight:600}
 
 /* ronda */
 .ronda{text-align:center;margin:4px 0 2px}
 .ronda .r{font-family:'Cinzel',serif;font-weight:800;font-size:26px;color:var(--terracota2)}
-.ronda .d{font-size:14px;color:#6b5a48;font-weight:700}
-.dados{display:flex;justify-content:center;gap:4px;margin-top:6px;flex-wrap:wrap}
-.dados i{width:16px;height:16px;border-radius:4px;background:#fffaf0;border:1.5px solid var(--terracota);display:block}
-.fase{display:flex;background:#eadcc1;border-radius:12px;padding:4px;margin-top:12px}
-.fase div{flex:1;text-align:center;padding:8px;border-radius:9px;font-weight:800;font-size:14px;color:#8a7a66}
-.fase div.on{background:#fffaf0;color:var(--terracota2);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.ronda .d{font-size:14px;color:var(--texto2);font-weight:700}
+.dados{display:flex;justify-content:center;gap:5px;margin-top:8px;flex-wrap:wrap}
+.dados i{width:18px;height:18px;border-radius:5px;display:block;background:radial-gradient(circle,#fff 0 2.4px,transparent 3px),linear-gradient(145deg,#e0402f,#9c1912);box-shadow:0 2px 0 #5e0f0a}
+.fase{display:flex;background:#dcc59a;border-radius:12px;padding:4px;margin-top:14px;box-shadow:inset 0 1px 3px rgba(70,30,10,.2)}
+.fase div{flex:1;text-align:center;padding:8px;border-radius:9px;font-weight:800;font-size:14px;color:#6b4a32}
+.fase div.on{background:var(--hoja);color:var(--terracota2);box-shadow:0 2px 0 #b8914a}
 .jug{display:flex;align-items:center;gap:10px}
 .jug .nm{flex:1;font-weight:800;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.dot{width:13px;height:13px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #fffaf0,0 0 0 3px var(--borde)}
+/* − / + como piezas de dado */
 .step{display:flex;align-items:center;gap:6px}
-.step button{width:40px;height:40px;border-radius:12px;background:#f3e9d6;font-size:22px;font-weight:800;color:var(--terracota2)}
-.step button:active{background:#e8d6b5}
+.step button{width:42px;height:42px;border-radius:11px;font-size:24px;font-weight:800;line-height:1;
+  color:var(--terracota);background:linear-gradient(145deg,#fffdf6,#efe0c2);border:2px solid #cfae6c;box-shadow:inset -2px -3px 0 rgba(120,80,30,.12),0 3px 0 #b08640}
+.step button[data-d="1"]{color:#fff;background:linear-gradient(145deg,#e0402f,#9c1912);border-color:#7e130e;box-shadow:inset -2px -3px 0 rgba(0,0,0,.18),0 3px 0 #4e0b07}
+.step button:active{transform:translateY(2px);box-shadow:none}
 .step button:disabled{opacity:.3}
-.step .v{min-width:34px;text-align:center;font-size:24px;font-weight:800;font-family:'Cinzel',serif}
-.sub2{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--piedra2)}
-.sub2 .t{flex:1;font-size:14px;font-weight:700;color:#5a4836}
-.sub2 .t small{display:block;font-weight:600;font-size:12px;color:var(--gris)}
+.step .v{min-width:34px;text-align:center;font-size:25px;font-weight:800;font-family:'Cinzel',serif}
+.sub2{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1.5px dashed var(--piedra2)}
+.sub2 .t{flex:1;font-size:15px;font-weight:800;color:var(--texto2)}
+.sub2 .t small{display:block;font-weight:600;font-size:12.5px;color:var(--gris)}
 .sub2.off{opacity:.35;pointer-events:none}
-.sub2 .step button{width:34px;height:34px;font-size:19px}
-.sub2 .step .v{font-size:19px;min-width:26px}
-.apu{font-size:13px;font-weight:800;color:#6b5a48;background:#f3e9d6;border-radius:8px;padding:3px 8px}
-.pts{min-width:62px;text-align:center;font-weight:800;font-size:16px;border-radius:10px;padding:5px 8px;color:#fff;background:var(--gris)}
+.sub2 .step button{width:36px;height:36px;font-size:20px}
+.sub2 .step .v{font-size:20px;min-width:26px}
+.apu{font-size:13px;font-weight:800;color:var(--texto2);background:var(--hoja2);border:1px solid var(--piedra2);border-radius:8px;padding:3px 8px}
+.pts{min-width:62px;text-align:center;font-weight:800;font-size:16px;border-radius:10px;padding:5px 8px;color:#fff;background:#8a7058}
 .pts.pos{background:var(--verde)}.pts.neg{background:var(--rojo)}
-.aviso{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:700;text-align:center}
-.aviso.ko{background:#fbe1d9;color:var(--rojo)}
-.aviso.ok{background:#e3efd9;color:var(--verde)}
-.acc{display:flex;gap:10px;margin-top:16px}
+.aviso{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:800;text-align:center}
+.aviso.ko{background:#f8d6cc;color:var(--rojo);border:1.5px solid #e9a493}
+.aviso.ok{background:#dcebcf;color:var(--verde);border:1.5px solid #a9c995}
+.acc{display:flex;gap:10px;margin-top:18px}
 .acc .btn{flex:1}
 
 /* clasificación */
 .clas{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.fila{display:flex;align-items:center;gap:10px;background:#fffaf0;border:1.5px solid var(--piedra2);border-radius:14px;padding:10px 12px}
+.fila{display:flex;align-items:center;gap:10px;background:var(--hoja);border:1.5px solid var(--borde);border-radius:14px;padding:10px 12px;box-shadow:0 2px 0 #d7bd8c}
 .fila .pos{width:30px;font-family:'Cinzel',serif;font-weight:800;font-size:20px;color:var(--oro);text-align:center}
 .fila .nm{flex:1;font-weight:800;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fila .tot{font-family:'Cinzel',serif;font-weight:800;font-size:22px}
 .fila .ult{font-size:12px;font-weight:800;margin-right:4px}
-.fila.lider{border-color:var(--oro);background:linear-gradient(90deg,#fff3d1,#fffaf0)}
-.tabla{overflow-x:auto;margin-top:14px;border-radius:14px;border:1.5px solid var(--piedra2);background:#fffaf0}
+.fila.lider{border:2px solid var(--oro);background:linear-gradient(90deg,#ffe9a8,#fffaf0)}
+.tabla{overflow-x:auto;margin-top:14px;border-radius:14px;border:1.5px solid var(--borde);background:var(--hoja);box-shadow:0 2px 0 #d7bd8c}
 table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:8px 7px;text-align:center;white-space:nowrap;border-bottom:1px solid #eee2cb}
-th{background:#f3e9d6;font-family:'Cinzel',serif;font-size:13px}
+th,td{padding:8px 7px;text-align:center;white-space:nowrap;border-bottom:1px solid #e6d3ad}
+th{background:#ecd9b2;color:var(--terracota2);font-family:'Cinzel',serif;font-size:13px}
 td.nm,th.nm{text-align:left;position:sticky;left:0;background:#fffaf0;font-weight:800;max-width:110px;overflow:hidden;text-overflow:ellipsis}
-th.nm{background:#f3e9d6}
+th.nm{background:#ecd9b2}
 td.tot{font-weight:800;background:#fbf0da}
 td .ap{display:block;font-size:10px;color:var(--gris);font-weight:700}
 td.ok{color:var(--verde);font-weight:800} td.ko{color:var(--rojo);font-weight:800}
@@ -147,26 +188,27 @@ td.ok{color:var(--verde);font-weight:800} td.ko{color:var(--rojo);font-weight:80
 
 /* historial */
 .hist{display:flex;flex-direction:column;gap:10px;margin-top:12px}
-.hist .h{background:#fffaf0;border:1.5px solid var(--piedra2);border-radius:14px;padding:12px;text-align:left;width:100%}
+.hist .h{background:var(--hoja);border:1.5px solid var(--borde);box-shadow:0 3px 0 #d7bd8c;border-radius:14px;padding:12px;text-align:left;width:100%}
 .hist .h .f{font-size:12px;color:var(--gris);font-weight:700}
 .hist .h .g{font-weight:800;font-size:16px;margin-top:2px}
-.hist .h .o{font-size:13px;color:#6b5a48;margin-top:2px}
+.hist .h .o{font-size:13px;color:var(--texto2);margin-top:2px}
 .vacio2{text-align:center;color:var(--gris);margin-top:40px;font-weight:700}
 
 /* modales */
-.modal{position:fixed;inset:0;z-index:60;background:rgba(42,24,16,.6);display:flex;align-items:flex-end;justify-content:center}
-.modal .caja{background:var(--piedra);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(var(--sab) + 20px)}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(30,10,4,.65);display:flex;align-items:flex-end;justify-content:center}
+.modal .caja{background:linear-gradient(180deg,#fffaf0,#f1e2c2);border-top:3px solid var(--oro);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(var(--sab) + 20px)}
 .modal h3{color:var(--terracota2);font-size:20px;text-align:center;margin-bottom:8px}
-.modal h4{font-size:15px;margin-top:14px;color:var(--terracota2)}
+.modal h4{font-family:'Cinzel',serif;font-variant:small-caps;font-size:16px;letter-spacing:.04em;margin-top:16px;color:var(--terracota2)}
+.modal .ver{margin-top:18px;text-align:center;color:var(--gris);font-size:13px;font-weight:700}
 .modal p,.modal li{font-size:14px;line-height:1.5;margin-top:4px}
 .modal ul{padding-left:18px}
 .idiomas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.idiomas button{padding:14px;border-radius:12px;background:#fffaf0;border:2px solid var(--piedra2);font-weight:800;font-size:16px}
+.idiomas button{padding:14px;border-radius:12px;background:var(--hoja);border:2px solid var(--piedra2);font-weight:800;font-size:16px}
 .idiomas button.on{border-color:var(--terracota);background:#fbdcd6}
 .confirm p{text-align:center;font-size:16px;font-weight:700;margin:6px 0 4px}
 </style>
 </head>
-<body>
+<body class="splash">
 
 <div id="splash">
   <div class="fondo" role="img" aria-label="Mino Dice"></div>
@@ -204,19 +246,20 @@ es:{
   borrar:'Borrar', borrarQ:'¿Borrar esta partida del historial?', si:'Sí', no:'No', cerrar:'Cerrar',
   salirQ:'¿Salir al menú? La partida queda guardada y podrás continuarla.', abandonar:'Abandonar partida',
   abandonarQ:'¿Abandonar la partida en curso? Se perderá.', nuevaQ:'Hay una partida en curso. ¿Empezar una nueva? La actual se perderá.',
-  avisoLegal:'Aviso legal', pieCorto:'Contador no oficial y gratuito · © 2026 PenTech',
+  avisoLegal:'Aviso legal', pieCorto:'Contador no oficial · © 2026 PenTech',
   idiomaT:'Idioma', modoN:'Modo normal', modoS:'Modo simplificado', rondasN:n=>`${n} rondas`,
   reglas:`<h4>Apuesta de 1 baza o más</h4><ul><li>Si aciertas: <b>+20 por baza ganada</b>.</li><li>Si fallas: <b>−10 por cada baza de diferencia</b>, por arriba o por abajo.</li></ul>
 <h4>Apuesta de 0 bazas</h4><ul><li>Si aciertas: <b>+10 × número de ronda</b>.</li><li>Si fallas: <b>−10 × número de ronda</b>.</li></ul>
 <h4>Bonus (solo si aciertas)</h4><ul><li>Tu Minotauro gana una baza con Grifos: <b>+30 por Grifo</b>.</li><li>Tu Sirena vence al Minotauro: <b>+50</b>.</li><li>No hay bonus si el dado especial rival muestra bandera blanca.</li></ul>
 <h4>Duración</h4><ul><li>3-4 jugadores: 8 rondas · 5 jugadores: 7 · 6 jugadores: 6.</li><li>En la ronda N cada jugador recibe N dados.</li></ul>
 <h4>Modo simplificado</h4><ul><li>Fallar la apuesta no resta puntos.</li><li>No hay bonus.</li></ul>`,
+  legalFin:'Contador de Mino Dice',
   legal:[
-   ['Sobre el juego','Mino Dice es un juego de mesa editado por IELLO y distribuido en España por Devir. El nombre, las marcas, los componentes y las ilustraciones del juego pertenecen a sus respectivos propietarios.'],
-   ['Herramienta no oficial','Este contador es una herramienta independiente, sin afiliación con los autores ni con las editoriales. Sirve para apuntar la puntuación y no sustituye al reglamento.'],
-   ['Uso gratuito','La app es gratuita, sin anuncios ni compras. El diseño, los iconos y el código son de PenTech; no está permitido copiarlos, venderlos ni distribuirlos.'],
-   ['Privacidad','Sin registro, datos personales, cookies, publicidad ni analítica. Todo se guarda solo en tu dispositivo. Internet solo se usa para descargar la app y las tipografías de Google Fonts.'],
-   ['Créditos','© 2026 PenTech. Tipografías Cinzel y Nunito con licencia SIL Open Font License 1.1.'],
+   ['Sobre el juego','Mino Dice es un juego de mesa diseñado por Manfred Reindl e ilustrado por Wanjin Gill, editado por IELLO y distribuido en España por Devir. El nombre, las marcas, los componentes y las ilustraciones del juego pertenecen a sus respectivos propietarios.'],
+   ['Herramienta no oficial','Este contador es una herramienta independiente, sin afiliación con el autor, el ilustrador ni las editoriales. Sirve para apuntar la puntuación, no sustituye al reglamento y hace falta un ejemplar del juego para jugar.'],
+   ['Uso gratuito','La app es gratuita, sin anuncios, compras ni límite de partidas. El diseño, los iconos y el código de la app son de PenTech; no está permitido copiarlos, venderlos ni distribuirlos.'],
+   ['Privacidad','Sin registro, datos personales, cookies, publicidad ni analítica. Los nombres, las partidas, el historial y el idioma se guardan solo en tu dispositivo. Internet solo se usa para descargar la app y las tipografías de Google Fonts.'],
+   ['Créditos','© 2026 PenTech. Tipografías Cinzel y Nunito con licencia SIL Open Font License 1.1. Los sonidos los genera la propia app.'],
    ['Contacto','Instagram: @pentech_26']
   ]
 },
@@ -240,19 +283,20 @@ ca:{
   borrar:'Esborrar', borrarQ:'Vols esborrar aquesta partida de l’historial?', si:'Sí', no:'No', cerrar:'Tancar',
   salirQ:'Sortir al menú? La partida queda desada i la podràs continuar.', abandonar:'Abandonar la partida',
   abandonarQ:'Vols abandonar la partida en curs? Es perdrà.', nuevaQ:'Hi ha una partida en curs. En vols començar una de nova? L’actual es perdrà.',
-  avisoLegal:'Avís legal', pieCorto:'Comptador no oficial i gratuït · © 2026 PenTech',
+  avisoLegal:'Avís legal', pieCorto:'Comptador no oficial · © 2026 PenTech',
   idiomaT:'Idioma', modoN:'Mode normal', modoS:'Mode simplificat', rondasN:n=>`${n} rondes`,
   reglas:`<h4>Aposta d’1 base o més</h4><ul><li>Si encertes: <b>+20 per base guanyada</b>.</li><li>Si falles: <b>−10 per cada base de diferència</b>, per dalt o per baix.</li></ul>
 <h4>Aposta de 0 bases</h4><ul><li>Si encertes: <b>+10 × número de ronda</b>.</li><li>Si falles: <b>−10 × número de ronda</b>.</li></ul>
 <h4>Bonus (només si encertes)</h4><ul><li>El teu Minotaure guanya una base amb Grius: <b>+30 per Griu</b>.</li><li>La teva Sirena venç el Minotaure: <b>+50</b>.</li><li>No hi ha bonus si el dau especial rival mostra bandera blanca.</li></ul>
 <h4>Durada</h4><ul><li>3-4 jugadors: 8 rondes · 5 jugadors: 7 · 6 jugadors: 6.</li><li>A la ronda N cada jugador rep N daus.</li></ul>
 <h4>Mode simplificat</h4><ul><li>Fallar l’aposta no resta punts.</li><li>No hi ha bonus.</li></ul>`,
+  legalFin:'Comptador de Mino Dice',
   legal:[
-   ['Sobre el joc','Mino Dice és un joc de taula editat per IELLO i distribuït a Espanya per Devir. El nom, les marques, els components i les il·lustracions del joc pertanyen als seus propietaris.'],
-   ['Eina no oficial','Aquest comptador és una eina independent, sense afiliació amb els autors ni amb les editorials. Serveix per apuntar la puntuació i no substitueix el reglament.'],
-   ['Ús gratuït','L’app és gratuïta, sense anuncis ni compres. El disseny, les icones i el codi són de PenTech; no es permet copiar-los, vendre’ls ni distribuir-los.'],
-   ['Privadesa','Sense registre, dades personals, galetes, publicitat ni analítica. Tot es desa només al teu dispositiu. Internet només s’usa per descarregar l’app i les tipografies de Google Fonts.'],
-   ['Crèdits','© 2026 PenTech. Tipografies Cinzel i Nunito amb llicència SIL Open Font License 1.1.'],
+   ['Sobre el joc','Mino Dice és un joc de taula dissenyat per Manfred Reindl i il·lustrat per Wanjin Gill, editat per IELLO i distribuït a Espanya per Devir. El nom, les marques, els components i les il·lustracions del joc pertanyen als seus propietaris.'],
+   ['Eina no oficial','Aquest comptador és una eina independent, sense afiliació amb l’autor, l’il·lustrador ni les editorials. Serveix per apuntar la puntuació, no substitueix el reglament i cal un exemplar del joc per jugar.'],
+   ['Ús gratuït','L’app és gratuïta, sense anuncis, compres ni límit de partides. El disseny, les icones i el codi de l’app són de PenTech; no es permet copiar-los, vendre’ls ni distribuir-los.'],
+   ['Privadesa','Sense registre, dades personals, galetes, publicitat ni analítica. Els noms, les partides, l’historial i l’idioma es desen només al teu dispositiu. Internet només s’usa per descarregar l’app i les tipografies de Google Fonts.'],
+   ['Crèdits','© 2026 PenTech. Tipografies Cinzel i Nunito amb llicència SIL Open Font License 1.1. Els sons els genera la mateixa app.'],
    ['Contacte','Instagram: @pentech_26']
   ]
 },
@@ -276,19 +320,20 @@ en:{
   borrar:'Delete', borrarQ:'Delete this game from history?', si:'Yes', no:'No', cerrar:'Close',
   salirQ:'Back to the menu? The game is saved and you can continue it.', abandonar:'Abandon game',
   abandonarQ:'Abandon the current game? It will be lost.', nuevaQ:'There is a game in progress. Start a new one? The current one will be lost.',
-  avisoLegal:'Legal notice', pieCorto:'Unofficial free counter · © 2026 PenTech',
+  avisoLegal:'Legal notice', pieCorto:'Unofficial counter · © 2026 PenTech',
   idiomaT:'Language', modoN:'Standard mode', modoS:'Simplified mode', rondasN:n=>`${n} rounds`,
   reglas:`<h4>Bid of 1 trick or more</h4><ul><li>Exact: <b>+20 per trick won</b>.</li><li>Missed: <b>−10 per trick of difference</b>, over or under.</li></ul>
 <h4>Bid of 0 tricks</h4><ul><li>Exact: <b>+10 × round number</b>.</li><li>Missed: <b>−10 × round number</b>.</li></ul>
 <h4>Bonuses (only if exact)</h4><ul><li>Your Minotaur wins a trick with Griffins: <b>+30 per Griffin</b>.</li><li>Your Siren beats the Minotaur: <b>+50</b>.</li><li>No bonus if the rival special die shows a white flag.</li></ul>
 <h4>Length</h4><ul><li>3-4 players: 8 rounds · 5 players: 7 · 6 players: 6.</li><li>In round N each player gets N dice.</li></ul>
 <h4>Simplified mode</h4><ul><li>Missing your bid costs no points.</li><li>No bonuses.</li></ul>`,
+  legalFin:'Mino Dice counter',
   legal:[
-   ['About the game','Mino Dice is a board game published by IELLO and distributed in Spain by Devir. The game’s name, trademarks, components and artwork belong to their respective owners.'],
-   ['Unofficial tool','This counter is an independent tool, not affiliated with the designers or publishers. It is meant for keeping score and does not replace the rulebook.'],
-   ['Free to use','The app is free, with no ads or purchases. Design, icons and code belong to PenTech; copying, selling or distributing them is not allowed.'],
-   ['Privacy','No sign-up, personal data, cookies, advertising or analytics. Everything is stored only on your device. Internet is only used to download the app and Google Fonts.'],
-   ['Credits','© 2026 PenTech. Cinzel and Nunito fonts under the SIL Open Font License 1.1.'],
+   ['About the game','Mino Dice is a board game designed by Manfred Reindl and illustrated by Wanjin Gill, published by IELLO and distributed in Spain by Devir. The game’s name, trademarks, components and artwork belong to their respective owners.'],
+   ['Unofficial tool','This counter is an independent tool, not affiliated with the designer, the illustrator or the publishers. It is for keeping score, does not replace the rulebook, and you need a copy of the game to play.'],
+   ['Free to use','The app is free, with no ads, purchases or game limits. The app’s design, icons and code belong to PenTech; copying, selling or distributing them is not allowed.'],
+   ['Privacy','No sign-up, personal data, cookies, advertising or analytics. Names, games, history and language are stored only on your device. Internet is only used to download the app and Google Fonts.'],
+   ['Credits','© 2026 PenTech. Cinzel and Nunito fonts under the SIL Open Font License 1.1. Sounds are generated by the app itself.'],
    ['Contact','Instagram: @pentech_26']
   ]
 },
@@ -312,19 +357,20 @@ fr:{
   borrar:'Supprimer', borrarQ:'Supprimer cette partie de l’historique ?', si:'Oui', no:'Non', cerrar:'Fermer',
   salirQ:'Retour au menu ? La partie est enregistrée et tu pourras la reprendre.', abandonar:'Abandonner la partie',
   abandonarQ:'Abandonner la partie en cours ? Elle sera perdue.', nuevaQ:'Une partie est en cours. En commencer une nouvelle ? L’actuelle sera perdue.',
-  avisoLegal:'Mentions légales', pieCorto:'Compteur non officiel et gratuit · © 2026 PenTech',
+  avisoLegal:'Mentions légales', pieCorto:'Compteur non officiel · © 2026 PenTech',
   idiomaT:'Langue', modoN:'Mode normal', modoS:'Mode simplifié', rondasN:n=>`${n} manches`,
   reglas:`<h4>Pari de 1 pli ou plus</h4><ul><li>Exact : <b>+20 par pli remporté</b>.</li><li>Raté : <b>−10 par pli d’écart</b>, en plus ou en moins.</li></ul>
 <h4>Pari de 0 pli</h4><ul><li>Exact : <b>+10 × numéro de manche</b>.</li><li>Raté : <b>−10 × numéro de manche</b>.</li></ul>
 <h4>Bonus (seulement si exact)</h4><ul><li>Ton Minotaure remporte un pli avec des Griffons : <b>+30 par Griffon</b>.</li><li>Ta Sirène bat le Minotaure : <b>+50</b>.</li><li>Pas de bonus si le dé spécial adverse montre un drapeau blanc.</li></ul>
 <h4>Durée</h4><ul><li>3-4 joueurs : 8 manches · 5 joueurs : 7 · 6 joueurs : 6.</li><li>À la manche N, chaque joueur reçoit N dés.</li></ul>
 <h4>Mode simplifié</h4><ul><li>Un pari raté ne fait perdre aucun point.</li><li>Pas de bonus.</li></ul>`,
+  legalFin:'Compteur Mino Dice',
   legal:[
-   ['À propos du jeu','Mino Dice est un jeu de société édité par IELLO et distribué en Espagne par Devir. Le nom, les marques, le matériel et les illustrations du jeu appartiennent à leurs propriétaires.'],
-   ['Outil non officiel','Ce compteur est un outil indépendant, sans lien avec les auteurs ni les éditeurs. Il sert à noter les points et ne remplace pas la règle du jeu.'],
-   ['Utilisation gratuite','L’app est gratuite, sans publicité ni achats. Le design, les icônes et le code appartiennent à PenTech ; il est interdit de les copier, vendre ou distribuer.'],
-   ['Confidentialité','Ni inscription, ni données personnelles, ni cookies, ni publicité, ni statistiques. Tout est enregistré uniquement sur ton appareil. Internet sert seulement à télécharger l’app et les polices Google Fonts.'],
-   ['Crédits','© 2026 PenTech. Polices Cinzel et Nunito sous licence SIL Open Font License 1.1.'],
+   ['À propos du jeu','Mino Dice est un jeu de société conçu par Manfred Reindl et illustré par Wanjin Gill, édité par IELLO et distribué en Espagne par Devir. Le nom, les marques, le matériel et les illustrations du jeu appartiennent à leurs propriétaires.'],
+   ['Outil non officiel','Ce compteur est un outil indépendant, sans lien avec l’auteur, l’illustrateur ni les éditeurs. Il sert à noter les points, ne remplace pas la règle du jeu et il faut un exemplaire du jeu pour jouer.'],
+   ['Utilisation gratuite','L’app est gratuite, sans publicité, achats ni limite de parties. Le design, les icônes et le code de l’app appartiennent à PenTech ; il est interdit de les copier, vendre ou distribuer.'],
+   ['Confidentialité','Ni inscription, ni données personnelles, ni cookies, ni publicité, ni statistiques. Les noms, les parties, l’historique et la langue sont enregistrés uniquement sur ton appareil. Internet sert seulement à télécharger l’app et les polices Google Fonts.'],
+   ['Crédits','© 2026 PenTech. Polices Cinzel et Nunito sous licence SIL Open Font License 1.1. Les sons sont générés par l’app elle-même.'],
    ['Contact','Instagram : @pentech_26']
   ]
 },
@@ -348,19 +394,20 @@ de:{
   borrar:'Löschen', borrarQ:'Dieses Spiel aus dem Verlauf löschen?', si:'Ja', no:'Nein', cerrar:'Schließen',
   salirQ:'Zurück zum Menü? Das Spiel ist gespeichert und kann fortgesetzt werden.', abandonar:'Spiel abbrechen',
   abandonarQ:'Laufendes Spiel abbrechen? Es geht verloren.', nuevaQ:'Ein Spiel läuft noch. Ein neues beginnen? Das aktuelle geht verloren.',
-  avisoLegal:'Rechtliche Hinweise', pieCorto:'Inoffizieller, kostenloser Zähler · © 2026 PenTech',
+  avisoLegal:'Rechtliche Hinweise', pieCorto:'Inoffizieller Zähler · © 2026 PenTech',
   idiomaT:'Sprache', modoN:'Normaler Modus', modoS:'Vereinfachter Modus', rondasN:n=>`${n} Runden`,
   reglas:`<h4>Ansage von 1 Stich oder mehr</h4><ul><li>Exakt: <b>+20 pro gewonnenem Stich</b>.</li><li>Verfehlt: <b>−10 pro Stich Abweichung</b>, nach oben oder unten.</li></ul>
 <h4>Ansage von 0 Stichen</h4><ul><li>Exakt: <b>+10 × Rundennummer</b>.</li><li>Verfehlt: <b>−10 × Rundennummer</b>.</li></ul>
 <h4>Boni (nur bei exakter Ansage)</h4><ul><li>Dein Minotaurus gewinnt einen Stich mit Greifen: <b>+30 pro Greif</b>.</li><li>Deine Sirene besiegt den Minotaurus: <b>+50</b>.</li><li>Kein Bonus, wenn der gegnerische Spezialwürfel eine weiße Flagge zeigt.</li></ul>
 <h4>Dauer</h4><ul><li>3-4 Spieler: 8 Runden · 5 Spieler: 7 · 6 Spieler: 6.</li><li>In Runde N erhält jeder Spieler N Würfel.</li></ul>
 <h4>Vereinfachter Modus</h4><ul><li>Eine verfehlte Ansage kostet keine Punkte.</li><li>Keine Boni.</li></ul>`,
+  legalFin:'Mino-Dice-Zähler',
   legal:[
-   ['Über das Spiel','Mino Dice ist ein Brettspiel von IELLO, in Spanien vertrieben von Devir. Name, Marken, Spielmaterial und Illustrationen gehören ihren jeweiligen Eigentümern.'],
-   ['Inoffizielles Werkzeug','Dieser Zähler ist ein unabhängiges Werkzeug ohne Verbindung zu Autoren oder Verlagen. Er dient zum Notieren der Punkte und ersetzt nicht die Spielregel.'],
-   ['Kostenlose Nutzung','Die App ist kostenlos, ohne Werbung oder Käufe. Design, Icons und Code gehören PenTech; Kopieren, Verkaufen oder Verbreiten ist nicht erlaubt.'],
-   ['Datenschutz','Keine Registrierung, keine persönlichen Daten, keine Cookies, keine Werbung, keine Analyse. Alles wird nur auf deinem Gerät gespeichert. Das Internet wird nur zum Laden der App und der Google Fonts genutzt.'],
-   ['Credits','© 2026 PenTech. Schriften Cinzel und Nunito unter der SIL Open Font License 1.1.'],
+   ['Über das Spiel','Mino Dice ist ein Brettspiel von Manfred Reindl mit Illustrationen von Wanjin Gill, verlegt von IELLO und in Spanien vertrieben von Devir. Name, Marken, Spielmaterial und Illustrationen gehören ihren jeweiligen Eigentümern.'],
+   ['Inoffizielles Werkzeug','Dieser Zähler ist ein unabhängiges Werkzeug ohne Verbindung zum Autor, zum Illustrator oder zu den Verlagen. Er dient zum Notieren der Punkte, ersetzt nicht die Spielregel, und zum Spielen braucht man ein Exemplar des Spiels.'],
+   ['Kostenlose Nutzung','Die App ist kostenlos, ohne Werbung, Käufe oder Spielbegrenzung. Design, Icons und Code der App gehören PenTech; Kopieren, Verkaufen oder Verbreiten ist nicht erlaubt.'],
+   ['Datenschutz','Keine Registrierung, keine persönlichen Daten, keine Cookies, keine Werbung, keine Analyse. Namen, Spiele, Verlauf und Sprache werden nur auf deinem Gerät gespeichert. Das Internet wird nur zum Laden der App und der Google Fonts genutzt.'],
+   ['Credits','© 2026 PenTech. Schriften Cinzel und Nunito unter der SIL Open Font License 1.1. Die Klänge erzeugt die App selbst.'],
    ['Kontakt','Instagram: @pentech_26']
   ]
 },
@@ -384,24 +431,32 @@ it:{
   borrar:'Elimina', borrarQ:'Eliminare questa partita dalla cronologia?', si:'Sì', no:'No', cerrar:'Chiudi',
   salirQ:'Tornare al menu? La partita resta salvata e potrai continuarla.', abandonar:'Abbandona partita',
   abandonarQ:'Abbandonare la partita in corso? Andrà persa.', nuevaQ:'C’è una partita in corso. Iniziarne una nuova? Quella attuale andrà persa.',
-  avisoLegal:'Note legali', pieCorto:'Segnapunti non ufficiale e gratuito · © 2026 PenTech',
+  avisoLegal:'Note legali', pieCorto:'Segnapunti non ufficiale · © 2026 PenTech',
   idiomaT:'Lingua', modoN:'Modalità normale', modoS:'Modalità semplificata', rondasN:n=>`${n} round`,
   reglas:`<h4>Scommessa di 1 presa o più</h4><ul><li>Esatta: <b>+20 per presa vinta</b>.</li><li>Sbagliata: <b>−10 per ogni presa di differenza</b>, in più o in meno.</li></ul>
 <h4>Scommessa di 0 prese</h4><ul><li>Esatta: <b>+10 × numero del round</b>.</li><li>Sbagliata: <b>−10 × numero del round</b>.</li></ul>
 <h4>Bonus (solo se esatta)</h4><ul><li>Il tuo Minotauro vince una presa con Grifoni: <b>+30 per Grifone</b>.</li><li>La tua Sirena batte il Minotauro: <b>+50</b>.</li><li>Nessun bonus se il dado speciale avversario mostra la bandiera bianca.</li></ul>
 <h4>Durata</h4><ul><li>3-4 giocatori: 8 round · 5 giocatori: 7 · 6 giocatori: 6.</li><li>Nel round N ogni giocatore riceve N dadi.</li></ul>
 <h4>Modalità semplificata</h4><ul><li>Sbagliare la scommessa non toglie punti.</li><li>Nessun bonus.</li></ul>`,
+  legalFin:'Segnapunti di Mino Dice',
   legal:[
-   ['Il gioco','Mino Dice è un gioco da tavolo pubblicato da IELLO e distribuito in Spagna da Devir. Nome, marchi, componenti e illustrazioni del gioco appartengono ai rispettivi proprietari.'],
-   ['Strumento non ufficiale','Questo segnapunti è uno strumento indipendente, senza affiliazione con autori o editori. Serve a segnare i punti e non sostituisce il regolamento.'],
-   ['Uso gratuito','L’app è gratuita, senza pubblicità né acquisti. Design, icone e codice sono di PenTech; non è consentito copiarli, venderli o distribuirli.'],
-   ['Privacy','Nessuna registrazione, dati personali, cookie, pubblicità o analisi. Tutto è salvato solo sul tuo dispositivo. Internet serve solo a scaricare l’app e i font di Google Fonts.'],
-   ['Crediti','© 2026 PenTech. Font Cinzel e Nunito con licenza SIL Open Font License 1.1.'],
+   ['Il gioco','Mino Dice è un gioco da tavolo ideato da Manfred Reindl e illustrato da Wanjin Gill, pubblicato da IELLO e distribuito in Spagna da Devir. Nome, marchi, componenti e illustrazioni del gioco appartengono ai rispettivi proprietari.'],
+   ['Strumento non ufficiale','Questo segnapunti è uno strumento indipendente, senza affiliazione con l’autore, l’illustratore o gli editori. Serve a segnare i punti, non sostituisce il regolamento e per giocare serve una copia del gioco.'],
+   ['Uso gratuito','L’app è gratuita, senza pubblicità, acquisti né limiti di partite. Design, icone e codice dell’app sono di PenTech; non è consentito copiarli, venderli o distribuirli.'],
+   ['Privacy','Nessuna registrazione, dati personali, cookie, pubblicità o analisi. Nomi, partite, cronologia e lingua sono salvati solo sul tuo dispositivo. Internet serve solo a scaricare l’app e i font di Google Fonts.'],
+   ['Crediti','© 2026 PenTech. Font Cinzel e Nunito con licenza SIL Open Font License 1.1. I suoni sono generati dall’app stessa.'],
    ['Contatti','Instagram: @pentech_26']
   ]
 }
 };
 const IDIOMAS = ['es','ca','en','fr','de','it'];
+const SVG = (d,f) => `<svg viewBox="0 0 24 24" fill="${f||'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICO = {
+  lab:  SVG('<path d="M12 2.8a9.2 9.2 0 1 0 9.2 9.2"/><path d="M12 6.8a5.2 5.2 0 1 0 5.2 5.2h-3.4"/><path d="M12 10.8v2.4"/>'),
+  perg: SVG('<path d="M7 4h11a2 2 0 0 1 2 2v1h-3"/><path d="M17 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1h11"/><path d="M7 4a2 2 0 0 1 2 2v11"/><path d="M11 9h3M11 12.5h3"/>'),
+  col:  SVG('<path d="M3.5 6.5 12 3l8.5 3.5z"/><path d="M5 9h14M7 9v9M12 9v9M17 9v9M4 20.5h16"/>'),
+  dado: SVG('<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.3" cy="8.3" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="15.7" cy="15.7" r="1.4" fill="currentColor"/>')
+};
 
 /* ============ ESTADO ============ */
 const ls = {
@@ -493,16 +548,16 @@ function render(){
 function rMenu(){
   const enCurso = partida && partida.fase!=='fin';
   $app.innerHTML = `
-  <div class="top"><button class="ib" data-a="idioma" aria-label="${t.idiomaT}">🌐</button><h2></h2><button class="ib" data-a="reglas" aria-label="${t.comoPuntua}">?</button></div>
+  <div class="top"><button class="ib" data-a="idioma" aria-label="${t.idiomaT}">🌐</button><h2></h2><button class="ib vacio"></button></div>
   <div class="logo"><img src="icono-app.jpg" alt=""><h1>MINO DICE</h1><div class="sub">${t.sub}</div></div>
   <div class="greca"></div>
   <div class="menu">
-    ${enCurso ? `<button class="btn oro" data-a="continuar">${t.continuar}<small>${t.contRonda(Math.min(partida.rondas.length+1,partida.total),partida.total)} · ${partida.nombres.length} ${t.jugadores.toLowerCase()}</small></button>`:''}
-    <button class="btn" data-a="nueva">${t.nueva}</button>
-    <button class="btn sec" data-a="historial">${t.historial}</button>
-    <button class="btn sec" data-a="reglas">${t.comoPuntua}</button>
+    ${enCurso ? `<button class="btn oro" data-a="continuar">${ICO.dado}${t.continuar}<small>${t.contRonda(Math.min(partida.rondas.length+1,partida.total),partida.total)} · ${partida.nombres.length} ${t.jugadores.toLowerCase()}</small></button>`:''}
+    <button class="btn" data-a="nueva">${ICO.lab}${t.nueva}</button>
+    <button class="btn sec" data-a="historial">${ICO.perg}${t.historial}</button>
+    <button class="btn sec" data-a="reglas">${ICO.col}${t.comoPuntua}</button>
   </div>
-  <div class="pie">${t.pieCorto}<br><button data-a="legal">${t.avisoLegal}</button> · ${VERSION}</div>`;
+  <div class="pie"><div>${t.pieCorto}</div><button class="btn-legal" data-a="legal">${t.avisoLegal}</button><div class="pieVer">${VERSION}</div></div>`;
 }
 
 function rSetup(){
@@ -569,7 +624,7 @@ function rJuego(){
       ? `<button class="btn" data-a="siguiente">${t.siguiente}</button>`
       : `<button class="btn oro" data-a="verFinal">${t.verFinal}</button>`}</div>
     ${p.rondas.length? `<div class="acc"><button class="btn sec" data-a="deshacer">↶ ${t.deshacer}</button></div>`:''}
-    <div class="pie"><button data-a="abandonar">${t.abandonar}</button></div>`;
+    <div class="pie"><button class="lnk" data-a="abandonar">${t.abandonar}</button></div>`;
     return;
   }
   if (p.fase==='fin'){ rFinal(p, false); }
@@ -634,7 +689,7 @@ function confirmar(texto, fn){
   modal(`<div class="confirm"><p>${texto}</p><div class="acc"><button class="btn sec" data-a="cerrarM">${t.no}</button><button class="btn" data-a="okConf">${t.si}</button></div></div>`);
 }
 function modalReglas(){ modal(`<h3>${t.comoPuntua}</h3>${t.reglas}<div class="acc"><button class="btn sec" data-a="cerrarM">${t.cerrar}</button></div>`); }
-function modalLegal(){ modal(`<h3>${t.avisoLegal}</h3>${t.legal.map(([a,b])=>`<h4>${a}</h4><p>${b}</p>`).join('')}<p style="margin-top:14px;text-align:center;color:var(--gris)">Mino Dice · ${VERSION}</p><div class="acc"><button class="btn sec" data-a="cerrarM">${t.cerrar}</button></div>`); }
+function modalLegal(){ modal(`<h3>${t.avisoLegal}</h3>${t.legal.map(([a,b])=>`<h4>${a}</h4><p>${b}</p>`).join('')}<p class="ver">${t.legalFin} · ${VERSION}</p><div class="acc"><button class="btn sec" data-a="cerrarM">${t.cerrar}</button></div>`); }
 function modalIdioma(){ modal(`<h3>${t.idiomaT}</h3><div class="idiomas">${IDIOMAS.map(k=>`<button class="${k===L?'on':''}" data-a="setL" data-v="${k}">${T[k].idioma}</button>`).join('')}</div><div class="acc"><button class="btn sec" data-a="cerrarM">${t.cerrar}</button></div>`); }
 
 /* ============ LÓGICA ============ */
@@ -739,6 +794,7 @@ document.addEventListener('touchend', e=>{ const a=Date.now(); if(a-ultimoToque<
 const $splash = document.getElementById('splash');
 document.getElementById('splashTap').textContent = t.tap;
 $splash.addEventListener('click', ()=>{
+  document.documentElement.classList.remove('splash'); document.body.classList.remove('splash');
   audio(); melodiaIntro();
   $splash.classList.add('fuera');
   setTimeout(()=>$splash.remove(), 600);
