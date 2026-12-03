@@ -243,6 +243,68 @@ td.ok{color:var(--verde);font-weight:800} td.ko{color:var(--rojo);font-weight:80
 .idiomas button{padding:14px;border-radius:12px;background:var(--hoja);border:2px solid var(--piedra2);font-weight:800;font-size:16px}
 .idiomas button.on{border-color:var(--terracota);background:#fbdcd6}
 .confirm p{text-align:center;font-size:16px;font-weight:700;margin:6px 0 4px}
+
+/* ===== Estilo A: mármol y oro ===== */
+:root{
+  --veta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .022' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .34 0 0 0 -2.6 1.45'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23m)' opacity='.38'/%3E%3C/svg%3E");
+  --veta2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .022' numOctaves='4' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .85 0 0 0 0 .7 0 0 0 -2.6 1.45'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23m)' opacity='.28'/%3E%3C/svg%3E");
+  --marmol:var(--veta) center/420px 420px, linear-gradient(160deg,#fffdf8 0,#f6efe2 55%,#efe5d2 100%);
+  --greca-m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 11H5V2H15V8H10V5H12.5M5 11H24' fill='none' stroke='%23000' stroke-width='2.2'/%3E%3C/svg%3E");
+}
+.card,.fila,.tabla,.hist .h,.modo button,.lista{background:var(--marmol)}
+.card{border:2px solid #c9a24f;border-radius:14px;box-shadow:inset 0 0 0 3px rgba(255,253,248,.9),inset 0 0 0 4.5px rgba(201,162,79,.55),0 3px 0 #b48a3e,0 10px 18px rgba(60,25,8,.16)}
+.lbl{text-shadow:0 1px 0 #fff}
+
+/* botones rojos: mármol rojo con marco de oro */
+.btn{background:
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8' viewBox='0 0 20 8'%3E%3Cpath d='M0 7H4V1H12V5H8V3M4 7H20' fill='none' stroke='%23ffd970' stroke-width='1.3' opacity='.8'/%3E%3C/svg%3E") left 10px bottom 6px/20px 8px repeat-x,
+   var(--veta2) center/420px 420px,
+   linear-gradient(180deg,#d63428 0,#a01a13 55%,#741009 100%)}
+.btn.sec{background:var(--marmol);border-color:#c9a24f}
+.btn.oro{background:var(--veta2) center/420px 420px,linear-gradient(180deg,#ffe48a 0,#e9b43a 55%,#c98d1a 100%)}
+
+/* pestañas: placa de piedra grabada */
+.fase{background:linear-gradient(180deg,#cfc0a2,#bba982);border:1.5px solid #a8946a;box-shadow:inset 0 2px 4px rgba(50,30,10,.3),0 1px 0 rgba(255,255,255,.5)}
+.fase div{color:#5b4a33;text-shadow:0 1px 0 rgba(255,255,255,.45);font-family:'Cinzel',serif;letter-spacing:.03em}
+.fase div.on{background:var(--marmol);color:var(--terracota2);border:1.5px solid #c9a24f;text-shadow:0 1px 0 #fff;box-shadow:0 2px 0 #a8803a}
+
+/* monedas de oro para los jugadores */
+.pj{width:38px;height:38px;font-family:'Cinzel',serif;font-size:16px;color:#5a3200;opacity:.62;text-shadow:0 1px 0 rgba(255,240,190,.8);
+  background:radial-gradient(circle at 35% 30%,#fff4b8 0,#f0c55a 35%,#c99128 75%,#9a6a14 100%);
+  border:3px solid var(--c);box-shadow:inset 0 0 0 2px rgba(255,235,160,.7),inset 0 -2px 3px rgba(90,50,0,.35),0 2px 3px rgba(60,25,0,.3)}
+.pj.on{opacity:1;transform:scale(1.2);box-shadow:inset 0 0 0 2px rgba(255,235,160,.8),inset 0 -2px 3px rgba(90,50,0,.35),0 0 0 3px #fffaf0,0 0 12px rgba(217,160,42,.8)}
+
+/* tarjeta de jugador grande */
+.slide{flex:0 0 90%}
+.car{padding-left:5%;padding-right:5%}
+.card.tj{position:relative;overflow:hidden;border:2px solid #c9a24f;border-top:2px solid #c9a24f;padding:30px 14px 14px}
+.tj .friso{position:absolute;left:0;right:0;top:0;height:20px;background:var(--c);border-bottom:2px solid #c9a24f;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.tj .friso::after{content:"";position:absolute;inset:4px 6px;background:rgba(255,236,170,.85);
+  -webkit-mask:var(--greca-m) left center/24px 12px repeat-x;mask:var(--greca-m) left center/24px 12px repeat-x}
+.tjCab{justify-content:center;margin-top:2px}
+.tjCab .nm{flex:none;max-width:100%;text-align:center;font-size:24px;letter-spacing:.03em;color:var(--c);filter:brightness(.78) saturate(1.1);
+  text-shadow:0 1px 0 #fff,0 -1px 0 rgba(0,0,0,.18)}
+.tjInfo{display:flex;justify-content:center;gap:10px;margin:8px 0 4px}
+.tjInfo .apu{font-size:15px;padding:5px 12px;background:rgba(255,253,248,.85);border:1.5px solid #d8bf86}
+.tjInfo .apu b{font-family:'Cinzel',serif;font-size:17px}
+.tjInfo .pts{font-size:17px;padding:5px 14px;min-width:0}
+.baz{display:flex;align-items:center;gap:10px;margin-top:10px;padding:12px 0;border-top:1.5px solid rgba(201,162,79,.55);border-bottom:1.5px solid rgba(201,162,79,.55)}
+.baz .t{flex:1;font-family:'Cinzel',serif;font-weight:800;font-size:18px;color:var(--texto2)}
+.baz .step button{width:48px;height:48px;font-size:26px}
+.baz .step .v{font-size:30px;min-width:40px}
+.bon{display:grid;grid-template-columns:68px 1fr auto;grid-template-areas:"ico tt tt" "ico ss st";column-gap:12px;row-gap:2px;align-items:center;
+  padding:12px 0;border-bottom:1.5px dashed rgba(201,162,79,.6)}
+.bon:last-of-type{border-bottom:none}
+.bon .ico{grid-area:ico;width:68px;height:68px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.bon .tt{grid-area:tt;font-weight:800;font-size:16.5px;line-height:1.2;color:var(--tinta)}
+.bon .ss{grid-area:ss;font-weight:700;font-size:14.5px;color:var(--verde)}
+.bon .step{grid-area:st}
+.bon .step button{width:42px;height:42px;font-size:23px}
+.bon .step .v{font-size:24px;min-width:32px}
+.bon.off{opacity:.38;pointer-events:none}
+.sigJ{font-family:'Cinzel',serif;font-size:14px;color:var(--terracota2);background:var(--marmol);border:1.5px solid #c9a24f;box-shadow:0 2px 0 #b48a3e;padding:7px 14px}
+.logo img{border-radius:22.37%;box-shadow:0 10px 24px rgba(70,20,8,.45)}
 </style>
 </head>
 <body class="splash">
@@ -644,8 +706,6 @@ function rJuego(){
       <div class="car" id="car">${p.nombres.map((_,i)=>`<div class="slide" data-slide="${i}"><div class="card tj" style="--c:${COLORES[i]}" data-card="${i}">${htmlTarjeta(i)}</div></div>`).join('')}</div>
       ${p.simple?'':`<div class="info peq">${t.bonusSolo}</div>`}
       <div id="avisoSuma">${htmlAvisoSuma()}</div>
-      <div class="lbl tit">${t.clasif}</div>
-      <div class="clas vivo" id="clasVivo">${htmlClasVivo()}</div>
       <div class="acc"><button class="btn sec" data-a="volverAp">‹ ${t.volverAp}</button><button class="btn" data-a="guardarR">${t.guardar}</button></div>`;
     }
     $app.innerHTML = html;
@@ -672,17 +732,20 @@ function htmlTarjeta(i){
   const p = partida, c = p.cur, r = p.rondas.length+1, n = p.nombres.length;
   const pts = puntua(c.ap[i], c.gan[i], r, c.gri[i], c.sir[i], p.simple);
   const bonusOn = !p.simple && c.gan[i]>0;
-  return `<div class="tjCab"><span class="nm">${esc(nombre(p,i))}</span><span class="apu">${t.apuesta} ${c.ap[i]}</span><span class="pts ${pts>0?'pos':pts<0?'neg':''}">${signo(pts)}</span></div>
-  <div class="sub2"><div class="t">${t.bazas}</div>${stepper('gan',i,c.gan[i],0,r)}</div>
+  return `<div class="friso"></div>
+  <div class="tjCab"><span class="nm">${esc(nombre(p,i))}</span></div>
+  <div class="tjInfo"><span class="apu">${t.apuesta} <b>${c.ap[i]}</b></span><span class="pts ${pts>0?'pos':pts<0?'neg':''}">${signo(pts)} ${t.puntos}</span></div>
+  <div class="baz"><div class="t">${t.bazas}</div>${stepper('gan',i,c.gan[i],0,r)}</div>
   ${p.simple?'':`
-  <div class="sub2 ${bonusOn?'':'off'}"><img class="mini" src="iconos/grifo.png" alt=""><div class="t">${t.grifos}<small>${t.grifosD}</small></div>${stepper('gri',i,c.gri[i],0,6)}</div>
-  <div class="sub2 ${bonusOn?'':'off'}"><img class="mini" src="iconos/sirena.png" alt=""><div class="t">${t.sirena}<small>${t.sirenaD}</small></div>${stepper('sir',i,c.sir[i],0,6)}</div>`}
+  <div class="bon ${bonusOn?'':'off'}"><img class="ico" src="iconos/grifo.png" alt=""><div class="tt">${t.grifos}</div><div class="ss">${t.grifosD}</div>${stepper('gri',i,c.gri[i],0,6)}</div>
+  <div class="bon ${bonusOn?'':'off'}"><img class="ico" src="iconos/sirena.png" alt=""><div class="tt">${t.sirena}</div><div class="ss">${t.sirenaD}</div>${stepper('sir',i,c.sir[i],0,6)}</div>`}
   ${i<n-1?`<button class="sigJ" data-a="irJ" data-v="${i+1}">${esc(nombre(p,i+1))} ›</button>`:''}`;
 }
 function htmlPuntos(){
   const p = partida, c = p.cur;
   return p.nombres.map((_,i)=>{
-    const ini = (nombre(p,i).trim()[0]||'?').toUpperCase();
+    const propio = (p.nombres[i]||'').trim();
+    const ini = propio ? propio[0].toUpperCase() : String(i+1);
     return `<button class="pj ${i===carIdx?'on':''}" style="--c:${COLORES[i]}" data-a="irJ" data-v="${i}" aria-label="${esc(nombre(p,i))}">${esc(ini)}${c.visto&&c.visto[i]?'<i>✓</i>':''}</button>`;
   }).join('');
 }
@@ -702,7 +765,6 @@ function refrescarResultados(i){
   const card = document.querySelector(`[data-card="${i}"]`);
   if (card) card.innerHTML = htmlTarjeta(i);
   document.getElementById('avisoSuma').innerHTML = htmlAvisoSuma();
-  document.getElementById('clasVivo').innerHTML = htmlClasVivo();
   document.getElementById('puntos').innerHTML = htmlPuntos();
 }
 function marcarActivo(i){
@@ -710,7 +772,6 @@ function marcarActivo(i){
   if (i===carIdx && c.visto[i]) return;
   carIdx = i; c.visto[i] = true; guardar();
   document.getElementById('puntos').innerHTML = htmlPuntos();
-  document.getElementById('clasVivo').innerHTML = htmlClasVivo();
 }
 function irA(i, suave){
   const car = document.getElementById('car'); if(!car) return;
