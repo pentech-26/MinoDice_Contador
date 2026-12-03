@@ -159,6 +159,43 @@ h1,h2,h3,.cinzel{font-family:'Cinzel',serif}
 .acc{display:flex;gap:10px;margin-top:18px}
 .acc .btn{flex:1}
 
+/* apuestas: lista compacta */
+.card.lista{padding:4px 12px}
+.lista .fl{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1.5px dashed var(--piedra2)}
+.lista .fl:last-child{border-bottom:none}
+.lista .nm{flex:1;font-weight:800;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* resultados: carrusel */
+.puntos{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.pj{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;
+  background:var(--c);opacity:.55;box-shadow:0 0 0 2px #fffaf0,0 0 0 3.5px var(--borde);transition:transform .15s,opacity .15s}
+.pj.on{opacity:1;transform:scale(1.18);box-shadow:0 0 0 2.5px #fffaf0,0 0 0 5px var(--oro)}
+.pj i{position:absolute;right:-5px;bottom:-4px;width:16px;height:16px;border-radius:50%;background:var(--verde);color:#fff;font-size:10px;font-style:normal;display:grid;place-items:center;box-shadow:0 0 0 1.5px #fffaf0}
+.car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:4px -16px 0;padding:8px 6% 12px;scrollbar-width:none;overscroll-behavior-x:contain}
+.car::-webkit-scrollbar{display:none}
+.slide{flex:0 0 88%;scroll-snap-align:center;scroll-snap-stop:always}
+.slide .card{margin-top:0;height:100%}
+.card.tj{border:2px solid var(--c);border-top-width:7px;padding-top:12px}
+.tjCab{display:flex;align-items:center;gap:8px}
+.tjCab .nm{flex:1;font-family:'Cinzel',serif;font-weight:800;font-size:19px;color:var(--c);filter:brightness(.8);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tj .sub2{gap:8px}
+.tj .sub2 .t{font-size:14px;line-height:1.2}
+.tj .sub2 .t small{font-size:12px;margin-top:2px}
+.tj .sub2 .step{gap:4px}
+.tj .sub2 .step button{width:34px;height:34px}
+.card.tj{padding-left:12px;padding-right:12px}
+.sub2 .mini{width:38px;height:38px;flex:none;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))}
+.sigJ{display:block;margin:12px 0 0 auto;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px;color:var(--texto2);background:var(--hoja2);border:1.5px solid var(--piedra2);max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.info.peq{font-size:12.5px;margin-top:2px}
+.lbl.tit{margin:18px 0 0;text-align:center}
+.clas.vivo{margin-top:8px;gap:6px}
+.clas.vivo .fila{width:100%;text-align:left;padding:8px 12px}
+.clas.vivo .fila.sel{outline:2.5px solid var(--oro);outline-offset:-1px}
+.clas.vivo .fila .tot{font-size:20px}
+.reglas li.conIco{list-style:none;margin-left:-18px;display:flex;align-items:center;gap:10px}
+.reglas li.conIco span{flex:1}
+.reglas li.conIco img{width:44px;height:44px;flex:none}
+
 /* clasificación */
 .clas{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .fila{display:flex;align-items:center;gap:10px;background:var(--hoja);border:1.5px solid var(--borde);border-radius:14px;padding:10px 12px;box-shadow:0 2px 0 #d7bd8c}
@@ -235,7 +272,7 @@ es:{
   rondasInfo:n=>`Se jugarán ${n} rondas`, empezar:'Empezar', ronda:'Ronda', rondaDe:(r,m)=>`Ronda ${r} de ${m}`,
   dados:n=>n===1?'1 dado por jugador':`${n} dados por jugador`,
   fApuestas:'Apuestas', fResultados:'Resultados', apuesta:'Apuesta', bazas:'Bazas ganadas',
-  grifos:'Grifos vencidos', grifosD:'Por tu Minotauro · +30 c/u', sirena:'Sirena vence al Minotauro', sirenaD:'+50 c/u',
+  grifos:'Grifos que caza tu Minotauro', grifosD:'+30 cada uno', sirena:'Sirena vence al Minotauro', sirenaD:'+50',
   bonusSolo:'El bonus solo cuenta si aciertas la apuesta.',
   confirmarAp:'Confirmar apuestas', guardar:'Guardar ronda', volverAp:'Apuestas',
   sumaKo:(s,n)=>`Se han anotado ${s} bazas, pero en esta ronda hay ${n}.`, sumaOk:n=>`${n} bazas anotadas ✓`,
@@ -272,7 +309,7 @@ ca:{
   rondasInfo:n=>`Es jugaran ${n} rondes`, empezar:'Començar', ronda:'Ronda', rondaDe:(r,m)=>`Ronda ${r} de ${m}`,
   dados:n=>n===1?'1 dau per jugador':`${n} daus per jugador`,
   fApuestas:'Apostes', fResultados:'Resultats', apuesta:'Aposta', bazas:'Bases guanyades',
-  grifos:'Grius vençuts', grifosD:'Pel teu Minotaure · +30 c/u', sirena:'La Sirena venç el Minotaure', sirenaD:'+50 c/u',
+  grifos:'Grius que caça el teu Minotaure', grifosD:'+30 cadascun', sirena:'La Sirena venç el Minotaure', sirenaD:'+50',
   bonusSolo:'El bonus només compta si encertes l’aposta.',
   confirmarAp:'Confirmar apostes', guardar:'Desar la ronda', volverAp:'Apostes',
   sumaKo:(s,n)=>`S’han anotat ${s} bases, però en aquesta ronda n’hi ha ${n}.`, sumaOk:n=>`${n} bases anotades ✓`,
@@ -309,7 +346,7 @@ en:{
   rondasInfo:n=>`${n} rounds will be played`, empezar:'Start', ronda:'Round', rondaDe:(r,m)=>`Round ${r} of ${m}`,
   dados:n=>n===1?'1 die per player':`${n} dice per player`,
   fApuestas:'Bids', fResultados:'Results', apuesta:'Bid', bazas:'Tricks won',
-  grifos:'Griffins defeated', grifosD:'By your Minotaur · +30 each', sirena:'Siren beats the Minotaur', sirenaD:'+50 each',
+  grifos:'Griffins caught by your Minotaur', grifosD:'+30 each', sirena:'Siren beats the Minotaur', sirenaD:'+50',
   bonusSolo:'Bonuses only count if your bid is exact.',
   confirmarAp:'Confirm bids', guardar:'Save round', volverAp:'Bids',
   sumaKo:(s,n)=>`${s} tricks entered, but this round has ${n}.`, sumaOk:n=>`${n} tricks entered ✓`,
@@ -346,7 +383,7 @@ fr:{
   rondasInfo:n=>`${n} manches seront jouées`, empezar:'Commencer', ronda:'Manche', rondaDe:(r,m)=>`Manche ${r} sur ${m}`,
   dados:n=>n===1?'1 dé par joueur':`${n} dés par joueur`,
   fApuestas:'Paris', fResultados:'Résultats', apuesta:'Pari', bazas:'Plis remportés',
-  grifos:'Griffons vaincus', grifosD:'Par ton Minotaure · +30 chacun', sirena:'La Sirène bat le Minotaure', sirenaD:'+50 chacun',
+  grifos:'Griffons battus par ton Minotaure', grifosD:'+30 chacun', sirena:'La Sirène bat le Minotaure', sirenaD:'+50',
   bonusSolo:'Les bonus ne comptent que si le pari est exact.',
   confirmarAp:'Valider les paris', guardar:'Enregistrer la manche', volverAp:'Paris',
   sumaKo:(s,n)=>`${s} plis notés, mais cette manche en compte ${n}.`, sumaOk:n=>`${n} plis notés ✓`,
@@ -383,7 +420,7 @@ de:{
   rondasInfo:n=>`Es werden ${n} Runden gespielt`, empezar:'Starten', ronda:'Runde', rondaDe:(r,m)=>`Runde ${r} von ${m}`,
   dados:n=>n===1?'1 Würfel pro Spieler':`${n} Würfel pro Spieler`,
   fApuestas:'Ansagen', fResultados:'Ergebnisse', apuesta:'Ansage', bazas:'Gewonnene Stiche',
-  grifos:'Besiegte Greifen', grifosD:'Durch deinen Minotaurus · je +30', sirena:'Sirene besiegt Minotaurus', sirenaD:'je +50',
+  grifos:'Greifen, die dein Minotaurus schlägt', grifosD:'je +30', sirena:'Sirene besiegt Minotaurus', sirenaD:'+50',
   bonusSolo:'Boni zählen nur bei exakter Ansage.',
   confirmarAp:'Ansagen bestätigen', guardar:'Runde speichern', volverAp:'Ansagen',
   sumaKo:(s,n)=>`${s} Stiche eingetragen, aber diese Runde hat ${n}.`, sumaOk:n=>`${n} Stiche eingetragen ✓`,
@@ -420,7 +457,7 @@ it:{
   rondasInfo:n=>`Si giocheranno ${n} round`, empezar:'Inizia', ronda:'Round', rondaDe:(r,m)=>`Round ${r} di ${m}`,
   dados:n=>n===1?'1 dado per giocatore':`${n} dadi per giocatore`,
   fApuestas:'Scommesse', fResultados:'Risultati', apuesta:'Scommessa', bazas:'Prese vinte',
-  grifos:'Grifoni sconfitti', grifosD:'Dal tuo Minotauro · +30 ciascuno', sirena:'La Sirena batte il Minotauro', sirenaD:'+50 ciascuna',
+  grifos:'Grifoni battuti dal tuo Minotauro', grifosD:'+30 ciascuno', sirena:'La Sirena batte il Minotauro', sirenaD:'+50',
   bonusSolo:'I bonus contano solo se la scommessa è esatta.',
   confirmarAp:'Conferma scommesse', guardar:'Salva round', volverAp:'Scommesse',
   sumaKo:(s,n)=>`Segnate ${s} prese, ma in questo round sono ${n}.`, sumaOk:n=>`${n} prese segnate ✓`,
@@ -539,10 +576,14 @@ const signo = v => v>0 ? '+'+v : String(v);
 
 function guardar(){ if(partida) ls.set(K_PARTIDA,partida); else ls.del(K_PARTIDA); }
 
+let ultimaVista = '';
 function render(){
   document.documentElement.lang = L;
+  const vista = pantalla + '|' + (pantalla==='juego' && partida ? partida.fase + partida.rondas.length : '');
+  const y = window.scrollY;
   ({menu:rMenu, setup:rSetup, juego:rJuego, historial:rHistorial, detalle:rDetalle})[pantalla]();
-  window.scrollTo(0,0);
+  window.scrollTo(0, vista===ultimaVista ? y : 0);
+  ultimaVista = vista;
 }
 
 function rMenu(){
@@ -594,26 +635,21 @@ function rJuego(){
     let html = `<div class="top"><button class="ib" data-a="salir">‹</button><h2></h2><button class="ib" data-a="tabla">☰</button></div>${cabRonda(r)}
     <div class="fase"><div class="${p.fase==='apuestas'?'on':''}">1 · ${t.fApuestas}</div><div class="${p.fase==='resultados'?'on':''}">2 · ${t.fResultados}</div></div>`;
     if (p.fase==='apuestas'){
-      for(let i=0;i<n;i++) html += `<div class="card"><div class="jug"><span class="dot" style="background:${COLORES[i]}"></span><span class="nm">${esc(nombre(p,i))}</span>${stepper('ap',i,c.ap[i],0,r)}</div></div>`;
-      html += `<div class="info">${t.apuestasSuma(sumAp,r)}</div>
+      html += `<div class="card lista">${p.nombres.map((_,i)=>`<div class="fl"><span class="dot" style="background:${COLORES[i]}"></span><span class="nm">${esc(nombre(p,i))}</span>${stepper('ap',i,c.ap[i],0,r)}</div>`).join('')}</div>
+      <div class="info">${t.apuestasSuma(sumAp,r)}</div>
       <div class="acc"><button class="btn" data-a="confAp">${t.confirmarAp}</button></div>`;
     } else {
-      const sumG = c.gan.reduce((a,b)=>a+b,0);
-      for(let i=0;i<n;i++){
-        const pts = puntua(c.ap[i], c.gan[i], r, c.gri[i], c.sir[i], p.simple);
-        const bonusOn = !p.simple && c.gan[i]>0;
-        html += `<div class="card"><div class="jug"><span class="dot" style="background:${COLORES[i]}"></span><span class="nm">${esc(nombre(p,i))}</span><span class="apu">${t.apuesta} ${c.ap[i]}</span><span class="pts ${pts>0?'pos':pts<0?'neg':''}">${signo(pts)}</span></div>
-        <div class="sub2"><div class="t">${t.bazas}</div>${stepper('gan',i,c.gan[i],0,r)}</div>
-        ${p.simple?'':`
-        <div class="sub2 ${bonusOn?'':'off'}"><div class="t">🐂 ${t.grifos}<small>${t.grifosD}</small></div>${stepper('gri',i,c.gri[i],0,6)}</div>
-        <div class="sub2 ${bonusOn?'':'off'}"><div class="t">🧜 ${t.sirena}<small>${t.sirenaD}</small></div>${stepper('sir',i,c.sir[i],0,6)}</div>`}
-        </div>`;
-      }
-      html += (p.simple?'':`<div class="info">${t.bonusSolo}</div>`) +
-        `<div class="aviso ${sumG===r?'ok':'ko'}">${sumG===r?t.sumaOk(r):t.sumaKo(sumG,r)}</div>
-        <div class="acc"><button class="btn sec" data-a="volverAp">‹ ${t.volverAp}</button><button class="btn" data-a="guardarR">${t.guardar}</button></div>`;
+      if (!c.visto) c.visto = Array(n).fill(false);
+      html += `<div class="puntos" id="puntos">${htmlPuntos()}</div>
+      <div class="car" id="car">${p.nombres.map((_,i)=>`<div class="slide" data-slide="${i}"><div class="card tj" style="--c:${COLORES[i]}" data-card="${i}">${htmlTarjeta(i)}</div></div>`).join('')}</div>
+      ${p.simple?'':`<div class="info peq">${t.bonusSolo}</div>`}
+      <div id="avisoSuma">${htmlAvisoSuma()}</div>
+      <div class="lbl tit">${t.clasif}</div>
+      <div class="clas vivo" id="clasVivo">${htmlClasVivo()}</div>
+      <div class="acc"><button class="btn sec" data-a="volverAp">‹ ${t.volverAp}</button><button class="btn" data-a="guardarR">${t.guardar}</button></div>`;
     }
     $app.innerHTML = html;
+    if (p.fase==='resultados') montarCarrusel();
     return;
   }
   if (p.fase==='tablero'){
@@ -628,6 +664,75 @@ function rJuego(){
     return;
   }
   if (p.fase==='fin'){ rFinal(p, false); }
+}
+
+/* ---- resultados: carrusel + clasificación en directo ---- */
+let carIdx = 0;
+function htmlTarjeta(i){
+  const p = partida, c = p.cur, r = p.rondas.length+1, n = p.nombres.length;
+  const pts = puntua(c.ap[i], c.gan[i], r, c.gri[i], c.sir[i], p.simple);
+  const bonusOn = !p.simple && c.gan[i]>0;
+  return `<div class="tjCab"><span class="nm">${esc(nombre(p,i))}</span><span class="apu">${t.apuesta} ${c.ap[i]}</span><span class="pts ${pts>0?'pos':pts<0?'neg':''}">${signo(pts)}</span></div>
+  <div class="sub2"><div class="t">${t.bazas}</div>${stepper('gan',i,c.gan[i],0,r)}</div>
+  ${p.simple?'':`
+  <div class="sub2 ${bonusOn?'':'off'}"><img class="mini" src="iconos/grifo.png" alt=""><div class="t">${t.grifos}<small>${t.grifosD}</small></div>${stepper('gri',i,c.gri[i],0,6)}</div>
+  <div class="sub2 ${bonusOn?'':'off'}"><img class="mini" src="iconos/sirena.png" alt=""><div class="t">${t.sirena}<small>${t.sirenaD}</small></div>${stepper('sir',i,c.sir[i],0,6)}</div>`}
+  ${i<n-1?`<button class="sigJ" data-a="irJ" data-v="${i+1}">${esc(nombre(p,i+1))} ›</button>`:''}`;
+}
+function htmlPuntos(){
+  const p = partida, c = p.cur;
+  return p.nombres.map((_,i)=>{
+    const ini = (nombre(p,i).trim()[0]||'?').toUpperCase();
+    return `<button class="pj ${i===carIdx?'on':''}" style="--c:${COLORES[i]}" data-a="irJ" data-v="${i}" aria-label="${esc(nombre(p,i))}">${esc(ini)}${c.visto&&c.visto[i]?'<i>✓</i>':''}</button>`;
+  }).join('');
+}
+function htmlAvisoSuma(){
+  const c = partida.cur, r = partida.rondas.length+1, sumG = c.gan.reduce((a,b)=>a+b,0);
+  return `<div class="aviso ${sumG===r?'ok':'ko'}">${sumG===r?t.sumaOk(r):t.sumaKo(sumG,r)}</div>`;
+}
+function htmlClasVivo(){
+  const p = partida, c = p.cur, r = p.rondas.length+1, base = totales(p);
+  const filas = p.nombres.map((_,i)=>{ const d = puntua(c.ap[i], c.gan[i], r, c.gri[i], c.sir[i], p.simple); return {i, d, v:base[i]+d}; })
+    .sort((a,b)=>b.v-a.v);
+  let pos=0, prev=null;
+  return filas.map((o,k)=>{ if(o.v!==prev){pos=k+1;prev=o.v;}
+    return `<button class="fila ${pos===1?'lider':''} ${o.i===carIdx?'sel':''}" data-a="irJ" data-v="${o.i}"><span class="pos">${pos}</span><span class="dot" style="background:${COLORES[o.i]}"></span><span class="nm">${esc(nombre(p,o.i))}</span><span class="ult" style="color:${o.d>0?'var(--verde)':o.d<0?'var(--rojo)':'var(--gris)'}">${signo(o.d)}</span><span class="tot">${o.v}</span></button>`;}).join('');
+}
+function refrescarResultados(i){
+  const card = document.querySelector(`[data-card="${i}"]`);
+  if (card) card.innerHTML = htmlTarjeta(i);
+  document.getElementById('avisoSuma').innerHTML = htmlAvisoSuma();
+  document.getElementById('clasVivo').innerHTML = htmlClasVivo();
+  document.getElementById('puntos').innerHTML = htmlPuntos();
+}
+function marcarActivo(i){
+  const c = partida.cur;
+  if (i===carIdx && c.visto[i]) return;
+  carIdx = i; c.visto[i] = true; guardar();
+  document.getElementById('puntos').innerHTML = htmlPuntos();
+  document.getElementById('clasVivo').innerHTML = htmlClasVivo();
+}
+function irA(i, suave){
+  const car = document.getElementById('car'); if(!car) return;
+  const sl = car.children[i]; if(!sl) return;
+  car.scrollTo({left: sl.offsetLeft - (car.clientWidth - sl.clientWidth)/2, behavior: suave?'smooth':'auto'});
+  marcarActivo(i);
+  if (suave) car.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function montarCarrusel(){
+  const car = document.getElementById('car');
+  if (carIdx >= partida.nombres.length) carIdx = 0;
+  requestAnimationFrame(()=>irA(carIdx,false));
+  let tm;
+  car.addEventListener('scroll', ()=>{
+    clearTimeout(tm);
+    tm = setTimeout(()=>{
+      const centro = car.scrollLeft + car.clientWidth/2;
+      let mejor=0, dist=1e9;
+      [...car.children].forEach((sl,k)=>{ const d=Math.abs(sl.offsetLeft+sl.clientWidth/2-centro); if(d<dist){dist=d;mejor=k;} });
+      marcarActivo(mejor);
+    }, 90);
+  }, {passive:true});
 }
 
 function htmlClasif(p, conUlt){
@@ -688,7 +793,15 @@ function confirmar(texto, fn){
   accionConfirm = fn;
   modal(`<div class="confirm"><p>${texto}</p><div class="acc"><button class="btn sec" data-a="cerrarM">${t.no}</button><button class="btn" data-a="okConf">${t.si}</button></div></div>`);
 }
-function modalReglas(){ modal(`<h3>${t.comoPuntua}</h3>${t.reglas}<div class="acc"><button class="btn sec" data-a="cerrarM">${t.cerrar}</button></div>`); }
+function modalReglas(){
+  modal(`<h3>${t.comoPuntua}</h3><div class="reglas">${t.reglas}</div><div class="acc"><button class="btn sec" data-a="cerrarM">${t.cerrar}</button></div>`);
+  const ul = document.querySelectorAll('.reglas ul')[2];
+  if (ul){ const li = ul.querySelectorAll('li');
+    [['grifo',0],['sirena',1]].forEach(([ico,k])=>{ const e=li[k]; if(!e) return;
+      const sp=document.createElement('span'); while(e.firstChild) sp.appendChild(e.firstChild);
+      const im=new Image(); im.src='iconos/'+ico+'.png'; im.alt='';
+      e.classList.add('conIco'); e.append(im, sp); }); }
+}
 function modalLegal(){ modal(`<h3>${t.avisoLegal}</h3>${t.legal.map(([a,b])=>`<h4>${a}</h4><p>${b}</p>`).join('')}<p class="ver">${t.legalFin} · ${VERSION}</p><div class="acc"><button class="btn sec" data-a="cerrarM">${t.cerrar}</button></div>`); }
 function modalIdioma(){ modal(`<h3>${t.idiomaT}</h3><div class="idiomas">${IDIOMAS.map(k=>`<button class="${k===L?'on':''}" data-a="setL" data-v="${k}">${T[k].idioma}</button>`).join('')}</div><div class="acc"><button class="btn sec" data-a="cerrarM">${t.cerrar}</button></div>`); }
 
@@ -748,9 +861,12 @@ document.addEventListener('click', e=>{
       const max = (campo==='ap'||campo==='gan') ? r : 6;
       c[campo][i] = Math.max(0, Math.min(max, c[campo][i]+d));
       if (campo==='gan' && c.gan[i]===0){ c.gri[i]=0; c.sir[i]=0; }
-      guardar(); render(); break;
+      guardar();
+      if (partida.fase==='resultados'){ c.visto[i]=true; refrescarResultados(i); } else render();
+      break;
     }
-    case 'confAp':
+    case 'irJ': irA(+v, true); break;
+    case 'confAp': carIdx = 0; partida.cur.visto = null;
       partida.cur.gan = partida.cur.ap.slice();  // se precarga con la apuesta: si todos aciertan, solo guardar
       partida.fase='resultados'; guardar(); render(); break;
     case 'volverAp': partida.fase='apuestas'; guardar(); render(); break;
