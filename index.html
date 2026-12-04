@@ -404,6 +404,63 @@ table{font-size:16px} th{font-size:14.5px} td .ap{font-size:11.5px}
 .apMenos:active{transform:translateY(2px);box-shadow:none}
 .flAp{width:100%;text-align:left}
 .apGrande{font-family:'Cinzel',serif;font-weight:800;font-size:28px;min-width:36px;text-align:center;color:var(--terracota2)}
+
+/* ===== Pulido 4 dic (2): menú fijo, rotación y apuestas compactas ===== */
+/* arriba pergamino (el iPhone tiñe la barra de estado con el fondo de html); abajo granate (franja = fondo del body) */
+html.enMenu{background:var(--piedra)}
+body.enMenu{background:#4a0b07}
+html.enMenu,body.enMenu{overflow:hidden;height:100%;overscroll-behavior:none}
+body.enMenu .app{padding-bottom:8px}
+.menuWrap{height:calc(100svh - var(--sat) - 22px);min-height:0;overflow:hidden;justify-content:space-between}
+.menuWrap .logo{margin:0}
+.logoFila{position:relative;width:100%;display:flex;justify-content:center}
+.logoFila .idi{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.logoFila .idi:active{transform:translateY(calc(-50% + 2px))}
+.menuWrap .logo img{width:min(138px,17svh);height:min(138px,17svh)}
+.menuWrap .logo h1{font-size:clamp(30px,4.8svh,38px);margin-top:min(12px,1.4svh)}
+.menuWrap .logo .sub{font-size:13px}
+.menuWrap .greca{margin:min(10px,1.2svh) 0}
+.menuWrap .menu{flex:1;justify-content:center;gap:min(12px,1.5svh);margin-top:4px}
+.menu .btn{padding:min(15px,1.9svh) 16px min(20px,2.5svh)}
+.menu .btn.sec,.menu .btn.oro{padding:min(14px,1.8svh) 16px}
+.menu .btn small{margin-top:-6px}
+.menuWrap .pie{margin-top:min(16px,2svh);line-height:1.45}
+.menuWrap .btn-legal{margin-top:6px;padding:7px 20px}
+.menuWrap .pieVer{margin-top:4px}
+
+/* gira el móvil */
+#gira{display:none;position:fixed;inset:0;z-index:100;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;
+  background:radial-gradient(ellipse at 50% 40%,#f6ecd6,#e6d5b5 70%)}
+.giraIco{font-size:64px;animation:gira 1.8s ease-in-out infinite}
+@keyframes gira{0%,25%{transform:rotate(90deg)}55%,100%{transform:rotate(0deg)}}
+.giraT{font-family:'Cinzel',serif;font-weight:800;font-size:28px;color:var(--terracota2)}
+.giraS{font-size:18px;font-weight:700;color:var(--texto2)}
+@media (orientation:landscape) and (max-height:560px){ #gira{display:flex} }
+
+/* cabecera de ronda en una fila */
+.topR{display:flex;align-items:center;gap:8px}
+.topR .ronda{flex:1;margin:0;min-width:0}
+.topR .ronda .r{font-size:25px;line-height:1.15}
+.topR .ronda .d{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;margin-top:3px}
+.topR .dados{display:inline-flex;gap:3px;margin:0;flex-wrap:nowrap}
+.topR .dados i{width:14px;height:14px;border-radius:4px;background:radial-gradient(circle,#fff 0 1.8px,transparent 2.3px),linear-gradient(145deg,#e0402f,#9c1912)}
+.fase{margin-top:10px}
+.fase div{padding:7px}
+
+/* apuestas compactas */
+.tapZona{height:auto;margin-top:12px;display:block;padding:0}
+.apBanda{position:relative;margin-top:22px;background:var(--c);color:#fff3d6;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;
+  border-bottom:2px solid #c9a24f;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.apBanda .nm{font-family:'Cinzel',serif;font-weight:800;font-size:26px;letter-spacing:.03em;text-shadow:0 1px 2px rgba(0,0,0,.45);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:72%}
+.apBanda .cnt{position:absolute;right:12px;font-weight:800;font-size:14px;opacity:.9}
+.apCuerpo{position:relative;height:clamp(180px,calc(100svh - var(--sat) - 400px),360px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.apMenos{top:12px}
+.apNum{font-size:clamp(84px,15svh,130px)}
+.apHint{margin-top:6px}
+.accAp{margin-top:14px}
+.accAp .btn{width:auto;min-width:0;flex:1}
+.accAp .ant{flex:0 0 auto;padding-left:14px;padding-right:14px;font-size:15px}
+.monAp,.apNom{display:none}
 </style>
 </head>
 <body class="splash">
@@ -414,6 +471,7 @@ table{font-size:16px} th{font-size:14.5px} td .ap{font-size:11.5px}
 </div>
 
 <div class="barraSup" aria-hidden="true"></div>
+<div id="gira"><div class="giraIco">📱</div><div class="giraT" id="giraT">Gira el móvil</div><div class="giraS" id="giraS">Mino Dice se usa en vertical</div></div>
 <div class="app" id="app"></div>
 <div id="capaModal"></div>
 
@@ -440,6 +498,7 @@ es:{
   sumaKo:(s,n)=>`Se han anotado ${s} bazas, pero en esta ronda hay ${n}.`, sumaOk:n=>`${n} bazas anotadas ✓`,
   apuestasSuma:(s,n)=>`Apuestas totales: ${s} · Bazas en juego: ${n}`,
   tocaSumar:'Toca para sumar', maxAp:n=>`Máximo ${n}`, sigJ:n=>`Siguiente: ${n}`, verResumen:'Ver resumen', resumenAp:'Resumen de apuestas', corrige:'Toca un jugador para corregir su apuesta.',
+  anterior:'Anterior', giraT:'Gira el móvil', giraS:'Mino Dice se usa en vertical',
   clasif:'Clasificación', siguiente:'Siguiente ronda', deshacer:'Corregir última ronda', verFinal:'Ver resultado final',
   total:'Total', gana:'¡Victoria!', empate:'¡Empate!', comparten:'Comparten la victoria',
   revancha:'Revancha', menu:'Menú', puntos:'pts', sinHist:'Todavía no hay partidas guardadas.',
@@ -478,6 +537,7 @@ ca:{
   sumaKo:(s,n)=>`S’han anotat ${s} bases, però en aquesta ronda n’hi ha ${n}.`, sumaOk:n=>`${n} bases anotades ✓`,
   apuestasSuma:(s,n)=>`Apostes totals: ${s} · Bases en joc: ${n}`,
   tocaSumar:'Toca per sumar', maxAp:n=>`Màxim ${n}`, sigJ:n=>`Següent: ${n}`, verResumen:'Veure el resum', resumenAp:'Resum de les apostes', corrige:'Toca un jugador per corregir la seva aposta.',
+  anterior:'Anterior', giraT:'Gira el mòbil', giraS:'Mino Dice es fa servir en vertical',
   clasif:'Classificació', siguiente:'Ronda següent', deshacer:'Corregir l’última ronda', verFinal:'Veure el resultat final',
   total:'Total', gana:'Victòria!', empate:'Empat!', comparten:'Comparteixen la victòria',
   revancha:'Revenja', menu:'Menú', puntos:'pts', sinHist:'Encara no hi ha partides desades.',
@@ -516,6 +576,7 @@ en:{
   sumaKo:(s,n)=>`${s} tricks entered, but this round has ${n}.`, sumaOk:n=>`${n} tricks entered ✓`,
   apuestasSuma:(s,n)=>`Total bids: ${s} · Tricks in play: ${n}`,
   tocaSumar:'Tap to add', maxAp:n=>`Max ${n}`, sigJ:n=>`Next: ${n}`, verResumen:'See summary', resumenAp:'Bids summary', corrige:'Tap a player to fix their bid.',
+  anterior:'Back', giraT:'Turn your phone', giraS:'Mino Dice is used in portrait',
   clasif:'Standings', siguiente:'Next round', deshacer:'Fix last round', verFinal:'See final result',
   total:'Total', gana:'Victory!', empate:'It’s a tie!', comparten:'Shared victory',
   revancha:'Rematch', menu:'Menu', puntos:'pts', sinHist:'No saved games yet.',
@@ -554,6 +615,7 @@ fr:{
   sumaKo:(s,n)=>`${s} plis notés, mais cette manche en compte ${n}.`, sumaOk:n=>`${n} plis notés ✓`,
   apuestasSuma:(s,n)=>`Total des paris : ${s} · Plis en jeu : ${n}`,
   tocaSumar:'Touchez pour ajouter', maxAp:n=>`Maximum ${n}`, sigJ:n=>`Suivant : ${n}`, verResumen:'Voir le résumé', resumenAp:'Résumé des paris', corrige:'Touchez un joueur pour corriger son pari.',
+  anterior:'Précédent', giraT:'Tournez le téléphone', giraS:'Mino Dice s’utilise en vertical',
   clasif:'Classement', siguiente:'Manche suivante', deshacer:'Corriger la dernière manche', verFinal:'Voir le résultat final',
   total:'Total', gana:'Victoire !', empate:'Égalité !', comparten:'Victoire partagée',
   revancha:'Revanche', menu:'Menu', puntos:'pts', sinHist:'Aucune partie enregistrée pour l’instant.',
@@ -592,6 +654,7 @@ de:{
   sumaKo:(s,n)=>`${s} Stiche eingetragen, aber diese Runde hat ${n}.`, sumaOk:n=>`${n} Stiche eingetragen ✓`,
   apuestasSuma:(s,n)=>`Ansagen gesamt: ${s} · Stiche im Spiel: ${n}`,
   tocaSumar:'Tippen zum Erhöhen', maxAp:n=>`Höchstens ${n}`, sigJ:n=>`Weiter: ${n}`, verResumen:'Übersicht', resumenAp:'Übersicht der Ansagen', corrige:'Tippe auf einen Spieler, um seine Ansage zu ändern.',
+  anterior:'Zurück', giraT:'Handy drehen', giraS:'Mino Dice wird im Hochformat genutzt',
   clasif:'Wertungstabelle', siguiente:'Nächste Runde', deshacer:'Letzte Runde korrigieren', verFinal:'Endergebnis ansehen',
   total:'Gesamt', gana:'Sieg!', empate:'Gleichstand!', comparten:'Geteilter Sieg',
   revancha:'Revanche', menu:'Menü', puntos:'Pkt.', sinHist:'Noch keine gespeicherten Spiele.',
@@ -630,6 +693,7 @@ it:{
   sumaKo:(s,n)=>`Segnate ${s} prese, ma in questo round sono ${n}.`, sumaOk:n=>`${n} prese segnate ✓`,
   apuestasSuma:(s,n)=>`Scommesse totali: ${s} · Prese in gioco: ${n}`,
   tocaSumar:'Tocca per aggiungere', maxAp:n=>`Massimo ${n}`, sigJ:n=>`Avanti: ${n}`, verResumen:'Vedi riepilogo', resumenAp:'Riepilogo scommesse', corrige:'Tocca un giocatore per correggere la scommessa.',
+  anterior:'Indietro', giraT:'Ruota il telefono', giraS:'Mino Dice si usa in verticale',
   clasif:'Classifica', siguiente:'Round successivo', deshacer:'Correggi ultimo round', verFinal:'Vedi risultato finale',
   total:'Totale', gana:'Vittoria!', empate:'Pareggio!', comparten:'Vittoria condivisa',
   revancha:'Rivincita', menu:'Menu', puntos:'pti', sinHist:'Ancora nessuna partita salvata.',
@@ -749,6 +813,7 @@ function render(){
   document.documentElement.lang = L;
   const vista = pantalla + '|' + (pantalla==='juego' && partida ? partida.fase + partida.rondas.length : '');
   const y = window.scrollY;
+  document.getElementById('giraT').textContent = t.giraT; document.getElementById('giraS').textContent = t.giraS;
   const enMenu = pantalla==='menu';
   document.documentElement.classList.toggle('enMenu', enMenu); document.body.classList.toggle('enMenu', enMenu);
   ({menu:rMenu, setup:rSetup, juego:rJuego, historial:rHistorial, detalle:rDetalle})[pantalla]();
@@ -759,8 +824,7 @@ function render(){
 function rMenu(){
   const enCurso = partida && partida.fase!=='fin';
   $app.innerHTML = `<div class="menuWrap">
-  <div class="top"><button class="ib" data-a="idioma" aria-label="${t.idiomaT}">🌐</button><h2></h2><button class="ib vacio"></button></div>
-  <div class="logo"><img src="icono-app.jpg" alt=""><h1>MINO DICE</h1><div class="sub">${t.sub}</div></div>
+  <div class="logo"><div class="logoFila"><button class="ib idi" data-a="idioma" aria-label="${t.idiomaT}">🌐</button><img src="icono-app.jpg" alt=""></div><h1>MINO DICE</h1><div class="sub">${t.sub}</div></div>
   <div class="greca"></div>
   <div class="menu">
     ${enCurso ? `<button class="btn oro" data-a="continuar">${ICO.dado}<span class="tx">${t.continuar}</span><small>${t.contRonda(Math.min(partida.rondas.length+1,partida.total),partida.total)} · ${partida.nombres.length} ${L==='de'?t.jugadores:t.jugadores.toLowerCase()}</small></button>`:''}
@@ -808,8 +872,10 @@ function stepper(campo, i, v, min, max){
 }
 
 function cabRonda(r){
-  return `<div class="ronda"><div class="r">${t.rondaDe(r,partida.total)}</div><div class="d">${t.dados(r)}</div>
-  <div class="dados">${'<i></i>'.repeat(r)}</div></div>`;
+  return `<div class="topR"><button class="ib" data-a="salir" aria-label="${t.menu}">‹</button>
+  <div class="ronda"><div class="r">${t.rondaDe(r,partida.total)}</div>
+  <div class="d"><span class="dados">${'<i></i>'.repeat(r)}</span>${t.dados(r)}</div></div>
+  <button class="ib" data-a="tabla" aria-label="${t.clasif}">☰</button></div>`;
 }
 
 function rJuego(){
@@ -817,21 +883,22 @@ function rJuego(){
   if (p.fase==='apuestas' || p.fase==='resultados'){
     const r = p.rondas.length+1, c = p.cur, n = p.nombres.length;
     const sumAp = c.ap.reduce((a,b)=>a+b,0);
-    let html = `<div class="top"><button class="ib" data-a="salir">‹</button><h2></h2><button class="ib" data-a="tabla">☰</button></div>${cabRonda(r)}
+    let html = `${cabRonda(r)}
     <div class="fase"><div class="${p.fase==='apuestas'?'on':''}">1 · ${t.fApuestas}</div><div class="${p.fase==='resultados'?'on':''}">2 · ${t.fResultados}</div></div>`;
     if (p.fase==='apuestas'){
       if (c.apIdx===undefined){ c.apIdx=0; c.apFase='tap'; c.apVisto=p.nombres.map((_,k)=>k===0); }
-      html += `<div class="monAp" id="monAp">${htmlMonAp()}</div>`;
       if (c.apFase==='tap'){
         const i = c.apIdx;
-        html += `<div class="apNom" style="--c:${COLORES[i]}">${esc(nombre(p,i))}</div>
-        <div class="tapZona" id="tapZona" style="--c:${COLORES[i]}" role="button" aria-label="${t.tocaSumar}">
+        html += `<div class="tapZona" id="tapZona" style="--c:${COLORES[i]}" role="button" aria-label="${t.tocaSumar}">
           <div class="friso"></div>
-          <button class="apMenos" data-a="apMenos" aria-label="−1">−1</button>
-          <div class="apNum" id="apNum">${c.ap[i]}</div>
-          <div class="apHint" id="apHint">${c.ap[i]>=r?t.maxAp(r):t.tocaSumar}</div>
+          <div class="apBanda"><span class="nm">${esc(nombre(p,i))}</span><span class="cnt">${i+1} / ${n}</span></div>
+          <div class="apCuerpo">
+            <button class="apMenos" data-a="apMenos" aria-label="−1">−1</button>
+            <div class="apNum" id="apNum">${c.ap[i]}</div>
+            <div class="apHint" id="apHint">${c.ap[i]>=r?t.maxAp(r):t.tocaSumar}</div>
+          </div>
         </div>
-        <div class="acc"><button class="btn" data-a="apSig">${i<n-1?t.sigJ(esc(nombre(p,i+1)))+' ›':t.verResumen+' ›'}</button></div>`;
+        <div class="acc accAp">${i>0?`<button class="btn sec ant" data-a="apAnt">‹ ${t.anterior}</button>`:''}<button class="btn" data-a="apSig">${i<n-1?t.sigJ(esc(nombre(p,i+1)))+' ›':t.verResumen+' ›'}</button></div>`;
       } else {
         html += `<div class="lbl tit">${t.resumenAp}</div>
         <div class="card lista">${p.nombres.map((_,i)=>`<button class="fl flAp" data-a="apJ" data-v="${i}"><span class="dot" style="background:${COLORES[i]}"></span><span class="nm">${esc(nombre(p,i))}</span><span class="apGrande">${c.ap[i]}</span></button>`).join('')}</div>
@@ -887,7 +954,6 @@ function tocarApuesta(){
   num.classList.remove('pop'); void num.offsetWidth; num.classList.add('pop');
   hint.textContent = c.ap[i]>=r ? t.maxAp(r) : t.tocaSumar;
   nota(440*Math.pow(2,c.ap[i]/12),0,.09,'triangle',.12);
-  document.getElementById('monAp').innerHTML = htmlMonAp();
 }
 function restarApuesta(){
   const p = partida, c = p.cur, r = p.rondas.length+1, i = c.apIdx;
@@ -896,7 +962,6 @@ function restarApuesta(){
   const num = document.getElementById('apNum');
   num.textContent = c.ap[i]; num.classList.remove('pop'); void num.offsetWidth; num.classList.add('pop');
   document.getElementById('apHint').textContent = t.tocaSumar;
-  document.getElementById('monAp').innerHTML = htmlMonAp();
 }
 // los toques van con pointerdown: responden al instante y no los frena el bloqueo del doble toque
 document.addEventListener('pointerdown', e=>{
@@ -1109,6 +1174,7 @@ document.addEventListener('click', e=>{
     case 'irJ': irA(+v, true); break;
     case 'apMenos': restarApuesta(); break;
     case 'apJ': { const c=partida.cur; c.apIdx=+v; c.apFase='tap'; c.apVisto[+v]=true; guardar(); render(); break; }
+    case 'apAnt': { const c=partida.cur; if(c.apIdx>0){ c.apIdx--; guardar(); render(); } break; }
     case 'apSig': {
       const c=partida.cur, n=partida.nombres.length;
       c.apVisto[c.apIdx]=true;
@@ -1151,6 +1217,7 @@ document.addEventListener('click', e=>{
 document.addEventListener('input', e=>{
   if (e.target.dataset.nom!==undefined) setup.nombres[+e.target.dataset.nom] = e.target.value;
 });
+document.addEventListener('touchmove', e=>{ if (pantalla==='menu' && !e.target.closest('.modal')) e.preventDefault(); }, {passive:false});
 // Evitar zoom con doble toque en iOS
 let ultimoToque = 0;
 document.addEventListener('touchend', e=>{ const a=Date.now(); if(a-ultimoToque<300 && !e.target.closest('input')) e.preventDefault(); ultimoToque=a; }, {passive:false});
