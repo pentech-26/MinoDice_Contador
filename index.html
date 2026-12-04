@@ -305,6 +305,105 @@ td.ok{color:var(--verde);font-weight:800} td.ko{color:var(--rojo);font-weight:80
 .bon.off{opacity:.38;pointer-events:none}
 .sigJ{font-family:'Cinzel',serif;font-size:14px;color:var(--terracota2);background:var(--marmol);border:1.5px solid #c9a24f;box-shadow:0 2px 0 #b48a3e;padding:7px 14px}
 .logo img{border-radius:22.37%;box-shadow:0 10px 24px rgba(70,20,8,.45)}
+
+/* ===== Pulido 4 dic: menú, legibilidad, apuestas por toques ===== */
+/* franja fija bajo la hora y la batería */
+.barraSup{position:fixed;left:0;right:0;top:0;height:var(--sat);z-index:30;pointer-events:none;
+  background:linear-gradient(180deg,#eadbbd 0,#e6d5b5 100%);box-shadow:0 6px 8px -2px rgba(230,213,181,.95)}
+body.splash .barraSup{display:none}
+
+/* menú: degradado granate desde abajo y franja inferior del iPhone granate */
+html.enMenu,body.enMenu{background:#4a0b07}
+body.enMenu::before{background:
+   linear-gradient(to top,#4a0b07 0,rgba(74,11,7,.92) 14%,rgba(110,22,14,.55) 32%,rgba(140,40,25,.18) 48%,transparent 60%),
+   radial-gradient(ellipse at 50% 0%,rgba(255,246,224,.75) 0,transparent 60%),
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+   var(--piedra)}
+body.enMenu .barraSup{background:linear-gradient(180deg,#efe2c6,#ecdcbf)}
+.menuWrap{display:flex;flex-direction:column;min-height:calc(100vh - var(--sat) - 40px);min-height:calc(100svh - var(--sat) - 40px)}
+.menuWrap .menu{flex:1;justify-content:center;gap:16px;margin-top:18px}
+.menuWrap .logo img{width:150px;height:150px}
+.menuWrap .logo h1{font-size:40px}
+.menuWrap .logo .sub{font-size:14px}
+.menu .btn{font-size:20px;padding:20px 18px 25px;flex-wrap:wrap}
+.menu .btn.sec,.menu .btn.oro{padding:19px 18px}
+.menu .btn .tx{white-space:nowrap}
+.menu .btn svg{width:26px;height:26px}
+.menu .btn small{font-size:14.5px}
+.menuWrap .pie{margin-top:26px;font-size:15px;color:#f3dcb0;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.menuWrap .btn-legal{font-size:15px;padding:9px 22px;color:#3a1a0a;background:linear-gradient(180deg,#ffe48a,#e3a92c);border:1.5px solid #8a5a0c;box-shadow:0 2px 0 #5e3a06;text-shadow:none}
+.menuWrap .pieVer{color:#e8c98a;font-size:13.5px}
+
+/* títulos de sección centrados */
+.lbl{text-align:center}
+
+/* unos puntos más en toda la interfaz */
+.top h2{font-size:23px}
+.lbl{font-size:16px}
+.info{font-size:16px}
+.info.peq{font-size:14.5px}
+.info.fuerte{font-weight:800;color:var(--tinta)}
+.chip{font-size:23px;padding:14px 6px}
+.modo b{font-size:18px}
+.modo span{font-size:16px}
+.ronda .r{font-size:28px}
+.ronda .d{font-size:16px}
+.fase div{font-size:16px;padding:10px}
+.aviso{font-size:16px}
+.apu{font-size:15px}
+.pts{font-size:18px}
+.fila .nm{font-size:18px}
+.fila .tot{font-size:24px}
+.fila .ult{font-size:14px}
+table{font-size:16px} th{font-size:14.5px} td .ap{font-size:11.5px}
+.hist .h .f{font-size:14px} .hist .h .g{font-size:18px} .hist .h .o{font-size:15px}
+.modal p,.modal li{font-size:16px}
+.modal h4{font-size:17px}
+.modal h3{font-size:22px}
+.confirm p{font-size:18px}
+.btn small{font-size:14px}
+.lista .nm{font-size:19px}
+.sigJ{font-size:15px}
+.final h2{font-size:28px} .final .gan{font-size:24px}
+
+/* nombres de jugadores mucho más grandes */
+.nombre{gap:12px;margin-top:12px}
+.nombre .num{width:46px;height:46px;font-size:21px}
+.nombre input{font-size:22px;padding:15px 16px;border-radius:14px;min-width:0;width:100%}
+
+/* modo de juego desplegable */
+.desp{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 16px;border-radius:12px;background:var(--marmol);border:2px solid #c9a24f;box-shadow:0 2px 0 #b48a3e}
+.desp b{font-family:'Cinzel',serif;font-size:20px;color:var(--terracota2)}
+.desp .fl{font-size:20px;color:var(--terracota2);transition:transform .2s}
+.desp.ab .fl{transform:rotate(180deg)}
+.desp + .modo{margin-top:10px}
+.desp + .info{margin-top:8px}
+
+/* apuestas por toques */
+.monAp{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.mAp{display:flex;flex-direction:column;align-items:center;gap:4px}
+.mAp b{font-family:'Cinzel',serif;font-size:17px;color:var(--texto2);min-width:20px}
+.mAp.on b{color:var(--terracota2)}
+.apNom{margin-top:14px;text-align:center;font-family:'Cinzel',serif;font-weight:800;font-size:30px;color:var(--c);filter:brightness(.78) saturate(1.1);
+  text-shadow:0 1px 0 #fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tapZona{position:relative;overflow:hidden;margin-top:10px;height:min(46vh,380px);border-radius:18px;background:var(--marmol);
+  border:3px solid var(--c);box-shadow:inset 0 0 0 4px rgba(255,253,248,.9),inset 0 0 0 5.5px rgba(201,162,79,.6),0 4px 0 #b48a3e,0 12px 22px rgba(60,25,8,.2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none}
+.tapZona:active{transform:scale(.99)}
+.tapZona .friso{position:absolute;left:0;right:0;top:0;height:22px;background:var(--c);border-bottom:2px solid #c9a24f}
+.tapZona .friso::after{content:"";position:absolute;inset:5px 6px;background:rgba(255,236,170,.85);
+  -webkit-mask:var(--greca-m) left center/24px 12px repeat-x;mask:var(--greca-m) left center/24px 12px repeat-x}
+.apNum{font-family:'Cinzel',serif;font-weight:800;font-size:150px;line-height:1;color:var(--tinta);text-shadow:0 2px 0 #fff,0 6px 14px rgba(60,25,8,.25)}
+.apNum.pop{animation:pop .22s ease-out}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.apNum.tope{animation:tiembla .35s}
+@keyframes tiembla{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.apHint{margin-top:10px;font-weight:800;font-size:17px;color:var(--texto2);letter-spacing:.03em}
+.apMenos{position:absolute;right:12px;top:32px;padding:8px 14px;border-radius:12px;font-weight:800;font-size:17px;color:var(--terracota);
+  background:linear-gradient(145deg,#fffdf6,#efe0c2);border:2px solid #cfae6c;box-shadow:0 3px 0 #b08640}
+.apMenos:active{transform:translateY(2px);box-shadow:none}
+.flAp{width:100%;text-align:left}
+.apGrande{font-family:'Cinzel',serif;font-weight:800;font-size:28px;min-width:36px;text-align:center;color:var(--terracota2)}
 </style>
 </head>
 <body class="splash">
@@ -314,6 +413,7 @@ td.ok{color:var(--verde);font-weight:800} td.ko{color:var(--rojo);font-weight:80
   <div class="tap"><span id="splashTap">Toca para empezar</span></div>
 </div>
 
+<div class="barraSup" aria-hidden="true"></div>
 <div class="app" id="app"></div>
 <div id="capaModal"></div>
 
@@ -339,6 +439,7 @@ es:{
   confirmarAp:'Confirmar apuestas', guardar:'Guardar ronda', volverAp:'Apuestas',
   sumaKo:(s,n)=>`Se han anotado ${s} bazas, pero en esta ronda hay ${n}.`, sumaOk:n=>`${n} bazas anotadas ✓`,
   apuestasSuma:(s,n)=>`Apuestas totales: ${s} · Bazas en juego: ${n}`,
+  tocaSumar:'Toca para sumar', maxAp:n=>`Máximo ${n}`, sigJ:n=>`Siguiente: ${n}`, verResumen:'Ver resumen', resumenAp:'Resumen de apuestas', corrige:'Toca un jugador para corregir su apuesta.',
   clasif:'Clasificación', siguiente:'Siguiente ronda', deshacer:'Corregir última ronda', verFinal:'Ver resultado final',
   total:'Total', gana:'¡Victoria!', empate:'¡Empate!', comparten:'Comparten la victoria',
   revancha:'Revancha', menu:'Menú', puntos:'pts', sinHist:'Todavía no hay partidas guardadas.',
@@ -376,6 +477,7 @@ ca:{
   confirmarAp:'Confirmar apostes', guardar:'Desar la ronda', volverAp:'Apostes',
   sumaKo:(s,n)=>`S’han anotat ${s} bases, però en aquesta ronda n’hi ha ${n}.`, sumaOk:n=>`${n} bases anotades ✓`,
   apuestasSuma:(s,n)=>`Apostes totals: ${s} · Bases en joc: ${n}`,
+  tocaSumar:'Toca per sumar', maxAp:n=>`Màxim ${n}`, sigJ:n=>`Següent: ${n}`, verResumen:'Veure el resum', resumenAp:'Resum de les apostes', corrige:'Toca un jugador per corregir la seva aposta.',
   clasif:'Classificació', siguiente:'Ronda següent', deshacer:'Corregir l’última ronda', verFinal:'Veure el resultat final',
   total:'Total', gana:'Victòria!', empate:'Empat!', comparten:'Comparteixen la victòria',
   revancha:'Revenja', menu:'Menú', puntos:'pts', sinHist:'Encara no hi ha partides desades.',
@@ -413,6 +515,7 @@ en:{
   confirmarAp:'Confirm bids', guardar:'Save round', volverAp:'Bids',
   sumaKo:(s,n)=>`${s} tricks entered, but this round has ${n}.`, sumaOk:n=>`${n} tricks entered ✓`,
   apuestasSuma:(s,n)=>`Total bids: ${s} · Tricks in play: ${n}`,
+  tocaSumar:'Tap to add', maxAp:n=>`Max ${n}`, sigJ:n=>`Next: ${n}`, verResumen:'See summary', resumenAp:'Bids summary', corrige:'Tap a player to fix their bid.',
   clasif:'Standings', siguiente:'Next round', deshacer:'Fix last round', verFinal:'See final result',
   total:'Total', gana:'Victory!', empate:'It’s a tie!', comparten:'Shared victory',
   revancha:'Rematch', menu:'Menu', puntos:'pts', sinHist:'No saved games yet.',
@@ -450,6 +553,7 @@ fr:{
   confirmarAp:'Valider les paris', guardar:'Enregistrer la manche', volverAp:'Paris',
   sumaKo:(s,n)=>`${s} plis notés, mais cette manche en compte ${n}.`, sumaOk:n=>`${n} plis notés ✓`,
   apuestasSuma:(s,n)=>`Total des paris : ${s} · Plis en jeu : ${n}`,
+  tocaSumar:'Touchez pour ajouter', maxAp:n=>`Maximum ${n}`, sigJ:n=>`Suivant : ${n}`, verResumen:'Voir le résumé', resumenAp:'Résumé des paris', corrige:'Touchez un joueur pour corriger son pari.',
   clasif:'Classement', siguiente:'Manche suivante', deshacer:'Corriger la dernière manche', verFinal:'Voir le résultat final',
   total:'Total', gana:'Victoire !', empate:'Égalité !', comparten:'Victoire partagée',
   revancha:'Revanche', menu:'Menu', puntos:'pts', sinHist:'Aucune partie enregistrée pour l’instant.',
@@ -487,6 +591,7 @@ de:{
   confirmarAp:'Ansagen bestätigen', guardar:'Runde speichern', volverAp:'Ansagen',
   sumaKo:(s,n)=>`${s} Stiche eingetragen, aber diese Runde hat ${n}.`, sumaOk:n=>`${n} Stiche eingetragen ✓`,
   apuestasSuma:(s,n)=>`Ansagen gesamt: ${s} · Stiche im Spiel: ${n}`,
+  tocaSumar:'Tippen zum Erhöhen', maxAp:n=>`Höchstens ${n}`, sigJ:n=>`Weiter: ${n}`, verResumen:'Übersicht', resumenAp:'Übersicht der Ansagen', corrige:'Tippe auf einen Spieler, um seine Ansage zu ändern.',
   clasif:'Wertungstabelle', siguiente:'Nächste Runde', deshacer:'Letzte Runde korrigieren', verFinal:'Endergebnis ansehen',
   total:'Gesamt', gana:'Sieg!', empate:'Gleichstand!', comparten:'Geteilter Sieg',
   revancha:'Revanche', menu:'Menü', puntos:'Pkt.', sinHist:'Noch keine gespeicherten Spiele.',
@@ -524,6 +629,7 @@ it:{
   confirmarAp:'Conferma scommesse', guardar:'Salva round', volverAp:'Scommesse',
   sumaKo:(s,n)=>`Segnate ${s} prese, ma in questo round sono ${n}.`, sumaOk:n=>`${n} prese segnate ✓`,
   apuestasSuma:(s,n)=>`Scommesse totali: ${s} · Prese in gioco: ${n}`,
+  tocaSumar:'Tocca per aggiungere', maxAp:n=>`Massimo ${n}`, sigJ:n=>`Avanti: ${n}`, verResumen:'Vedi riepilogo', resumenAp:'Riepilogo scommesse', corrige:'Tocca un giocatore per correggere la scommessa.',
   clasif:'Classifica', siguiente:'Round successivo', deshacer:'Correggi ultimo round', verFinal:'Vedi risultato finale',
   total:'Totale', gana:'Vittoria!', empate:'Pareggio!', comparten:'Vittoria condivisa',
   revancha:'Rivincita', menu:'Menu', puntos:'pti', sinHist:'Ancora nessuna partita salvata.',
@@ -643,6 +749,8 @@ function render(){
   document.documentElement.lang = L;
   const vista = pantalla + '|' + (pantalla==='juego' && partida ? partida.fase + partida.rondas.length : '');
   const y = window.scrollY;
+  const enMenu = pantalla==='menu';
+  document.documentElement.classList.toggle('enMenu', enMenu); document.body.classList.toggle('enMenu', enMenu);
   ({menu:rMenu, setup:rSetup, juego:rJuego, historial:rHistorial, detalle:rDetalle})[pantalla]();
   window.scrollTo(0, vista===ultimaVista ? y : 0);
   ultimaVista = vista;
@@ -650,17 +758,29 @@ function render(){
 
 function rMenu(){
   const enCurso = partida && partida.fase!=='fin';
-  $app.innerHTML = `
+  $app.innerHTML = `<div class="menuWrap">
   <div class="top"><button class="ib" data-a="idioma" aria-label="${t.idiomaT}">🌐</button><h2></h2><button class="ib vacio"></button></div>
   <div class="logo"><img src="icono-app.jpg" alt=""><h1>MINO DICE</h1><div class="sub">${t.sub}</div></div>
   <div class="greca"></div>
   <div class="menu">
-    ${enCurso ? `<button class="btn oro" data-a="continuar">${ICO.dado}${t.continuar}<small>${t.contRonda(Math.min(partida.rondas.length+1,partida.total),partida.total)} · ${partida.nombres.length} ${t.jugadores.toLowerCase()}</small></button>`:''}
-    <button class="btn" data-a="nueva">${ICO.lab}${t.nueva}</button>
-    <button class="btn sec" data-a="historial">${ICO.perg}${t.historial}</button>
-    <button class="btn sec" data-a="reglas">${ICO.col}${t.comoPuntua}</button>
+    ${enCurso ? `<button class="btn oro" data-a="continuar">${ICO.dado}<span class="tx">${t.continuar}</span><small>${t.contRonda(Math.min(partida.rondas.length+1,partida.total),partida.total)} · ${partida.nombres.length} ${L==='de'?t.jugadores:t.jugadores.toLowerCase()}</small></button>`:''}
+    <button class="btn" data-a="nueva">${ICO.lab}<span class="tx">${t.nueva}</span></button>
+    <button class="btn sec" data-a="historial">${ICO.perg}<span class="tx">${t.historial}</span></button>
+    <button class="btn sec" data-a="reglas">${ICO.col}<span class="tx">${t.comoPuntua}</span></button>
   </div>
-  <div class="pie"><div>${t.pieCorto}</div><button class="btn-legal" data-a="legal">${t.avisoLegal}</button><div class="pieVer">${VERSION}</div></div>`;
+  <div class="pie"><div>${t.pieCorto}</div><button class="btn-legal" data-a="legal">${t.avisoLegal}</button><div class="pieVer">${VERSION}</div></div></div>`;
+  ajustarTextos();
+}
+// seguro para idiomas largos: si un texto no cabe en una línea, se reduce un poco
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ if(pantalla==='menu') ajustarTextos(); });
+function ajustarTextos(){
+  requestAnimationFrame(()=>document.querySelectorAll('.menu .btn').forEach(b=>{
+    const tx = b.querySelector('.tx'); if(!tx) return;
+    tx.style.fontSize = '';
+    const ico = b.querySelector('svg'), libre = b.clientWidth - 40 - (ico ? ico.getBoundingClientRect().width + 12 : 0);
+    let f = parseFloat(getComputedStyle(tx).fontSize);
+    while (tx.scrollWidth > libre && f > 14){ f -= 1; tx.style.fontSize = f+'px'; }
+  }));
 }
 
 function rSetup(){
@@ -673,10 +793,13 @@ function rSetup(){
     <div class="chips">${[3,4,5,6].map(k=>`<button class="chip ${k===n?'on':''}" data-a="nj" data-v="${k}">${k}</button>`).join('')}</div>
     <div class="info">${t.rondasInfo(R)}</div></div>
   <div class="card"><div class="lbl">${t.nombres}</div>${nom}</div>
-  <div class="card"><div class="lbl">${t.modo}</div><div class="modo">
+  <div class="card"><div class="lbl">${t.modo}</div>
+    <button class="desp ${setup.modoAb?'ab':''}" data-a="modoAb"><b>${setup.simple?t.simple:t.normal}</b><span class="fl">▾</span></button>
+    ${setup.modoAb?`<div class="modo">
     <button class="${!setup.simple?'on':''}" data-a="modo" data-v="0"><b>${t.normal}</b><span>${t.normalD}</span></button>
     <button class="${setup.simple?'on':''}" data-a="modo" data-v="1"><b>${t.simple}</b><span>${t.simpleD}</span></button>
-  </div></div>
+    </div>`:`<div class="info">${setup.simple?t.simpleD:t.normalD}</div>`}
+  </div>
   <div class="acc"><button class="btn" data-a="empezar">${t.empezar}</button></div>`;
 }
 
@@ -697,9 +820,25 @@ function rJuego(){
     let html = `<div class="top"><button class="ib" data-a="salir">‹</button><h2></h2><button class="ib" data-a="tabla">☰</button></div>${cabRonda(r)}
     <div class="fase"><div class="${p.fase==='apuestas'?'on':''}">1 · ${t.fApuestas}</div><div class="${p.fase==='resultados'?'on':''}">2 · ${t.fResultados}</div></div>`;
     if (p.fase==='apuestas'){
-      html += `<div class="card lista">${p.nombres.map((_,i)=>`<div class="fl"><span class="dot" style="background:${COLORES[i]}"></span><span class="nm">${esc(nombre(p,i))}</span>${stepper('ap',i,c.ap[i],0,r)}</div>`).join('')}</div>
-      <div class="info">${t.apuestasSuma(sumAp,r)}</div>
-      <div class="acc"><button class="btn" data-a="confAp">${t.confirmarAp}</button></div>`;
+      if (c.apIdx===undefined){ c.apIdx=0; c.apFase='tap'; c.apVisto=p.nombres.map((_,k)=>k===0); }
+      html += `<div class="monAp" id="monAp">${htmlMonAp()}</div>`;
+      if (c.apFase==='tap'){
+        const i = c.apIdx;
+        html += `<div class="apNom" style="--c:${COLORES[i]}">${esc(nombre(p,i))}</div>
+        <div class="tapZona" id="tapZona" style="--c:${COLORES[i]}" role="button" aria-label="${t.tocaSumar}">
+          <div class="friso"></div>
+          <button class="apMenos" data-a="apMenos" aria-label="−1">−1</button>
+          <div class="apNum" id="apNum">${c.ap[i]}</div>
+          <div class="apHint" id="apHint">${c.ap[i]>=r?t.maxAp(r):t.tocaSumar}</div>
+        </div>
+        <div class="acc"><button class="btn" data-a="apSig">${i<n-1?t.sigJ(esc(nombre(p,i+1)))+' ›':t.verResumen+' ›'}</button></div>`;
+      } else {
+        html += `<div class="lbl tit">${t.resumenAp}</div>
+        <div class="card lista">${p.nombres.map((_,i)=>`<button class="fl flAp" data-a="apJ" data-v="${i}"><span class="dot" style="background:${COLORES[i]}"></span><span class="nm">${esc(nombre(p,i))}</span><span class="apGrande">${c.ap[i]}</span></button>`).join('')}</div>
+        <div class="info">${t.corrige}</div>
+        <div class="info fuerte">${t.apuestasSuma(sumAp,r)}</div>
+        <div class="acc"><button class="btn" data-a="confAp">${t.confirmarAp}</button></div>`;
+      }
     } else {
       if (!c.visto) c.visto = Array(n).fill(false);
       html += `<div class="puntos" id="puntos">${htmlPuntos()}</div>
@@ -725,6 +864,46 @@ function rJuego(){
   }
   if (p.fase==='fin'){ rFinal(p, false); }
 }
+
+/* ---- apuestas por toques ---- */
+function htmlMonAp(){
+  const p = partida, c = p.cur;
+  return p.nombres.map((_,i)=>{
+    const propio = (p.nombres[i]||'').trim();
+    const ini = propio ? propio[0].toUpperCase() : String(i+1);
+    const act = c.apFase==='tap' && i===c.apIdx;
+    return `<button class="mAp ${act?'on':''}" data-a="apJ" data-v="${i}"><span class="pj ${act?'on':''}" style="--c:${COLORES[i]}">${esc(ini)}</span><b>${c.apVisto&&c.apVisto[i]?c.ap[i]:'·'}</b></button>`;
+  }).join('');
+}
+function tocarApuesta(){
+  const p = partida, c = p.cur, r = p.rondas.length+1, i = c.apIdx;
+  const num = document.getElementById('apNum'), hint = document.getElementById('apHint');
+  if (c.ap[i] >= r){
+    num.classList.remove('tope'); void num.offsetWidth; num.classList.add('tope');
+    nota(180,0,.12,'sine',.08); return;
+  }
+  c.ap[i]++; c.apVisto[i] = true; guardar();
+  num.textContent = c.ap[i];
+  num.classList.remove('pop'); void num.offsetWidth; num.classList.add('pop');
+  hint.textContent = c.ap[i]>=r ? t.maxAp(r) : t.tocaSumar;
+  nota(440*Math.pow(2,c.ap[i]/12),0,.09,'triangle',.12);
+  document.getElementById('monAp').innerHTML = htmlMonAp();
+}
+function restarApuesta(){
+  const p = partida, c = p.cur, r = p.rondas.length+1, i = c.apIdx;
+  if (c.ap[i] <= 0) return;
+  c.ap[i]--; guardar();
+  const num = document.getElementById('apNum');
+  num.textContent = c.ap[i]; num.classList.remove('pop'); void num.offsetWidth; num.classList.add('pop');
+  document.getElementById('apHint').textContent = t.tocaSumar;
+  document.getElementById('monAp').innerHTML = htmlMonAp();
+}
+// los toques van con pointerdown: responden al instante y no los frena el bloqueo del doble toque
+document.addEventListener('pointerdown', e=>{
+  const z = e.target.closest('#tapZona'); if (!z) return;
+  if (e.target.closest('[data-a=apMenos]')) return;
+  e.preventDefault(); tocarApuesta();
+});
 
 /* ---- resultados: carrusel + clasificación en directo ---- */
 let carIdx = 0;
@@ -869,7 +1048,7 @@ function modalIdioma(){ modal(`<h3>${t.idiomaT}</h3><div class="idiomas">${IDIOM
 /* ============ LÓGICA ============ */
 function nuevaRondaCur(){
   const n = partida.nombres.length, z = ()=>Array(n).fill(0);
-  partida.cur = { ap:z(), gan:z(), gri:z(), sir:z() };
+  partida.cur = { ap:z(), gan:z(), gri:z(), sir:z(), apIdx:0, apFase:'tap', apVisto:[true, ...Array(n-1).fill(false)] };
   partida.fase = 'apuestas';
 }
 function empezarPartida(nombres, simple){
@@ -915,7 +1094,8 @@ document.addEventListener('click', e=>{
     case 'verH': verHist=+v; pantalla='detalle'; render(); break;
     case 'borrarH': confirmar(t.borrarQ, ()=>{ const h=ls.get(K_HIST,[]); h.splice(verHist,1); ls.set(K_HIST,h); pantalla='historial'; render(); }); break;
     case 'nj': setup.n=+v; render(); break;
-    case 'modo': setup.simple = v==='1'; render(); break;
+    case 'modo': setup.simple = v==='1'; setup.modoAb = false; render(); break;
+    case 'modoAb': setup.modoAb = !setup.modoAb; render(); break;
     case 'empezar': empezarPartida(setup.nombres.slice(0,setup.n).map(s=>s.trim()), setup.simple); break;
     case 'st': {
       const c = partida.cur, campo=b.dataset.c, i=+b.dataset.i, d=+b.dataset.d, r=partida.rondas.length+1;
@@ -927,10 +1107,18 @@ document.addEventListener('click', e=>{
       break;
     }
     case 'irJ': irA(+v, true); break;
+    case 'apMenos': restarApuesta(); break;
+    case 'apJ': { const c=partida.cur; c.apIdx=+v; c.apFase='tap'; c.apVisto[+v]=true; guardar(); render(); break; }
+    case 'apSig': {
+      const c=partida.cur, n=partida.nombres.length;
+      c.apVisto[c.apIdx]=true;
+      if (c.apIdx<n-1){ c.apIdx++; c.apVisto[c.apIdx]=true; } else c.apFase='resumen';
+      guardar(); render(); window.scrollTo(0,0); break;
+    }
     case 'confAp': carIdx = 0; partida.cur.visto = null;
       partida.cur.gan = partida.cur.ap.slice();  // se precarga con la apuesta: si todos aciertan, solo guardar
       partida.fase='resultados'; guardar(); render(); break;
-    case 'volverAp': partida.fase='apuestas'; guardar(); render(); break;
+    case 'volverAp': partida.fase='apuestas'; partida.cur.apFase='resumen'; if(!partida.cur.apVisto) partida.cur.apVisto=partida.nombres.map(()=>true); guardar(); render(); break;
     case 'guardarR': {
       const c = partida.cur;
       partida.rondas.push({ ap:c.ap.slice(), gan:c.gan.slice(), gri:c.gri.slice(), sir:c.sir.slice() });
